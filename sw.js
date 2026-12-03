@@ -1,6 +1,6 @@
 // 오프라인 지원: 앱 파일을 폰에 저장해두고, 인터넷이 없으면 저장본으로 연다.
 // 인터넷이 있으면 항상 최신 버전을 먼저 받아온다 (업데이트 즉시 반영).
-const CACHE = 'med-tracker-v3';
+const CACHE = 'med-tracker-v4';
 const CORE = ['./', './index.html', './manifest.json'];
 const NETWORK_TIMEOUT_MS = 4000;
 
@@ -25,7 +25,8 @@ function putInCache(req, res) {
 }
 
 function networkFirst(req) {
-  const network = fetch(req).then(res => putInCache(req, res));
+  // cache: 'no-cache' → GitHub Pages의 10분 캐시(max-age=600)를 무시하고 항상 새 버전 확인
+  const network = fetch(req, { cache: 'no-cache' }).then(res => putInCache(req, res));
   const timeout = new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), NETWORK_TIMEOUT_MS));
   return Promise.race([network, timeout]).catch(() =>
     caches.match(req, { ignoreSearch: true })

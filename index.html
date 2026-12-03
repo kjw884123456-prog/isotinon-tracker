@@ -931,7 +931,12 @@ document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=svg(e.dataset.i));
 migrateOldData();
 (()=>{const n=new Date();calYear=n.getFullYear();calMonth=n.getMonth();statsYear=n.getFullYear();})();
 renderToday();
-if('serviceWorker' in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
+    const hadController=!!navigator.serviceWorker.controller;
+    let reloaded=false;
+    navigator.serviceWorker.addEventListener('controllerchange',()=>{if(hadController&&!reloaded){reloaded=true;location.reload();}});
+    window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{}));
+}
 </script>
 </body>
 </html>
