@@ -2,1510 +2,936 @@
 <html lang="ko">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-    <meta name="theme-color" content="#F2F2F7">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#F3F4F8" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0B0C0F" media="(prefers-color-scheme: dark)">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <link rel="manifest" href="manifest.json">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
     <title>투여약</title>
     <style>
-        *{margin:0;padding:0;box-sizing:border-box}
-        :root{--blue:#007AFF;--green:#34C759;--red:#FF3B30;--orange:#FF9500;--cyan:#5AC8FA;--gray:#8E8E93;--gray3:#C7C7CC;--gray5:#E5E5EA;--gray6:#F2F2F7;--bg:#FFF;--card-blue:#E8F4FD;--card-green:#E3F9E8;--text1:#000;--text3:#8E8E93;--sb:env(safe-area-inset-bottom,0px)}
-        body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display',system-ui,sans-serif;background:var(--bg);color:var(--text1);min-height:100vh;-webkit-user-select:none;user-select:none;-webkit-font-smoothing:antialiased;padding-bottom:80px}
+        *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+        :root{
+            --bg:#F3F4F8;--card:#FFFFFF;--card2:#F2F3F7;--line:rgba(17,19,24,.07);
+            --t1:#111318;--t2:#5B6170;--t3:#9AA0AC;
+            --accent:#2F7BF6;--accent-soft:rgba(47,123,246,.12);
+            --green:#22C55E;--green-t:#15803D;--green-soft:rgba(34,197,94,.14);--red:#F04438;
+            --shadow:0 1px 2px rgba(16,24,40,.04),0 6px 18px rgba(16,24,40,.06);
+            --hero:linear-gradient(135deg,#3D7BFF 0%,#2FB5F5 100%);
+            --hero-shadow:0 12px 30px rgba(47,123,246,.28);
+            --sheet:#FFFFFF;--input:#F2F3F7;--tabbg:rgba(255,255,255,.86);
+            --st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);
+        }
+        @media (prefers-color-scheme:dark){:root{
+            --bg:#0B0C0F;--card:#17191E;--card2:#21242B;--line:rgba(255,255,255,.07);
+            --t1:#F2F4F7;--t2:#A6ACB8;--t3:#6E7480;
+            --accent:#4C8DFF;--accent-soft:rgba(76,141,255,.16);
+            --green-t:#4ADE80;--green-soft:rgba(34,197,94,.18);
+            --shadow:none;
+            --hero:linear-gradient(135deg,#2B5FD9 0%,#1B8BC6 100%);
+            --hero-shadow:none;
+            --sheet:#1A1C22;--input:#23262E;--tabbg:rgba(28,30,36,.86);
+        }}
+        html{background:var(--bg)}
+        body{font-family:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,system-ui,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;background:var(--bg);color:var(--t1);min-height:100vh;-webkit-font-smoothing:antialiased;-webkit-user-select:none;user-select:none;padding-bottom:calc(100px + var(--sb));letter-spacing:-.01em}
+        button{font-family:inherit;color:inherit;border:none;background:none;cursor:pointer;transition:transform .12s ease,opacity .12s ease}
+        input,select{font-family:inherit;-webkit-user-select:text;user-select:text}
+        [data-i]{display:inline-flex;align-items:center;justify-content:center}
+        svg{display:block}
+        .app{max-width:560px;margin:0 auto}
+        .page{display:none}.page.active{display:block;animation:pageIn .28s ease}
+        @keyframes pageIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 
-        .top-bar{display:flex;align-items:center;justify-content:center;padding:52px 16px 10px;position:relative}
-        .top-bar .title{font-size:17px;font-weight:600}
-        .top-bar .tb-right{position:absolute;right:16px;font-size:15px;color:var(--blue);background:none;border:none;cursor:pointer;font-weight:500}
+        /* Header */
+        .hdr{display:flex;align-items:flex-end;justify-content:space-between;padding:calc(var(--st) + 30px) 20px 16px}
+        .hdr h1{font-size:30px;font-weight:800;letter-spacing:-.035em;line-height:1.15}
+        .hdr .sub{font-size:14px;color:var(--t2);font-weight:600;margin-bottom:3px}
+        .icon-btn{width:42px;height:42px;border-radius:50%;background:var(--card);box-shadow:var(--shadow);display:flex;align-items:center;justify-content:center;color:var(--accent)}
+        .icon-btn svg{width:22px;height:22px}
+        .icon-btn:active{transform:scale(.92)}
+        .wrap{padding:0 16px}
+        .sec-h{display:flex;align-items:baseline;justify-content:space-between;margin:28px 4px 10px}
+        .sec-h h2{font-size:19px;font-weight:700;letter-spacing:-.025em}
+        .sec-h span{font-size:13px;color:var(--t3);font-weight:500}
+        .card{background:var(--card);border-radius:22px;box-shadow:var(--shadow)}
+        .pad{padding:20px}
+        .list{overflow:hidden}
+        .empty{padding:22px;text-align:center;color:var(--t3);font-size:14px}
 
-        .date-header{text-align:center;padding:16px 0 8px}
-        .date-header .date-text{font-size:22px;font-weight:700}
-        .date-header .date-arrow{font-size:10px}
+        /* Hero */
+        .hero{background:var(--hero);color:#fff;border-radius:26px;padding:22px 20px 18px;position:relative;overflow:hidden;box-shadow:var(--hero-shadow)}
+        .hero::before{content:'';position:absolute;right:-50px;top:-60px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.08)}
+        .hero::after{content:'';position:absolute;left:-30px;bottom:-80px;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,.06)}
+        .hero>*{position:relative;z-index:1}
+        .hero-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+        .hero-lbl{font-size:13px;font-weight:600;opacity:.88}
+        .hero-val{font-size:36px;font-weight:800;letter-spacing:-.04em;margin-top:4px;line-height:1.1}
+        .hero-val small{font-size:17px;font-weight:700;opacity:.85;margin-left:2px}
+        .hero-sub{font-size:13px;opacity:.88;margin-top:6px}
+        .ring{width:88px;height:88px;position:relative;flex-shrink:0}
+        .ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+        #heroRing{transition:stroke-dashoffset .9s cubic-bezier(.2,.8,.2,1)}
+        .ring .rv{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:19px;font-weight:800;line-height:1.1}
+        .ring .rv small{font-size:10px;font-weight:600;opacity:.85}
+        .hero-stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:18px;padding-top:14px;border-top:1px solid rgba(255,255,255,.22)}
+        .hs{text-align:center}
+        .hs+.hs{border-left:1px solid rgba(255,255,255,.22)}
+        .hs b{display:block;font-size:17px;font-weight:700}
+        .hs span{font-size:11px;opacity:.82}
 
-        .week-strip{display:flex;justify-content:center;gap:6px;padding:8px 20px 4px}
-        .week-day{display:flex;flex-direction:column;align-items:center;gap:6px;width:40px}
-        .week-day .wd-label{font-size:11px;color:var(--text3);font-weight:500}
-        .week-day .wd-num{font-size:13px;font-weight:600;width:28px;height:28px;display:flex;align-items:center;justify-content:center;border-radius:50%}
-        .week-day.today .wd-num{background:var(--text1);color:white}
-        .week-day .wd-dot{width:10px;height:10px;border-radius:50%;background:var(--gray3)}
-        .week-day .wd-dot.taken{background:var(--cyan)}
+        /* Week */
+        .week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:14px}
+        .wd{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 0 8px;border-radius:16px;background:var(--card);box-shadow:var(--shadow)}
+        .wd .l{font-size:11px;color:var(--t3);font-weight:600}
+        .wd .n{font-size:16px;font-weight:700}
+        .wd .d{width:6px;height:6px;border-radius:50%}
+        .wd .d.on{background:var(--accent)}
+        .wd.today{background:var(--accent);color:#fff}
+        .wd.today .l{color:rgba(255,255,255,.85)}
+        .wd.today .d.on{background:#fff}
+        .wd:active{transform:scale(.94)}
 
-        .divider{height:0.5px;background:var(--gray5);margin:12px 20px}
-        .section{padding:0 20px}
-        .section-title{font-size:22px;font-weight:700;margin:16px 0 12px}
-        .section-subtitle{font-size:15px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:0.3px;margin:20px 0 8px}
+        /* Rows */
+        .row{display:flex;align-items:center;gap:14px;padding:14px 16px;position:relative}
+        .row+.row::before{content:'';position:absolute;top:0;left:70px;right:0;height:1px;background:var(--line)}
+        .row.tap{cursor:pointer}
+        .row.tap:active{background:var(--card2)}
+        .ico{width:40px;height:40px;border-radius:13px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+        .ico svg{width:21px;height:21px}
+        .ico.emoji{font-size:22px}
+        .ri{flex:1;min-width:0}
+        .rn{font-size:16px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+        .rd{font-size:13px;color:var(--t3);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+        .tv{font-size:14px;font-weight:700;color:var(--accent);white-space:nowrap}
+        .chev{color:var(--t3);flex-shrink:0}
+        .chev svg{width:18px;height:18px}
+        .btn-take{padding:9px 16px;border-radius:999px;background:var(--accent);color:#fff;font-size:14px;font-weight:700;flex-shrink:0}
+        .btn-take:active{transform:scale(.94)}
+        .done{display:flex;align-items:center;gap:6px;flex-shrink:0}
+        .chip-done{display:flex;align-items:center;gap:4px;padding:8px 12px;border-radius:999px;background:var(--green-soft);color:var(--green-t);font-size:13px;font-weight:700}
+        .chip-done svg{width:15px;height:15px}
+        .undo{width:32px;height:32px;border-radius:50%;background:var(--card2);color:var(--t3);display:flex;align-items:center;justify-content:center}
+        .undo svg{width:15px;height:15px}
+        .undo:active,.chip-done:active{transform:scale(.92)}
 
-        .med-card{border-radius:16px;padding:16px 20px;margin-bottom:10px;position:relative;display:flex;align-items:center;gap:12px}
-        .med-card .med-icon{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
-        .med-card .med-info{flex:1}
-        .med-card .med-name{font-size:17px;font-weight:600}
-        .med-card .med-dose{font-size:13px;color:var(--text3);margin-top:2px}
-        .med-card .med-actions{display:flex;gap:8px}
-        .med-card .ma-btn{padding:8px 16px;border-radius:20px;border:none;font-size:13px;font-weight:600;cursor:pointer}
-        .ma-btn.skip{background:#FFF0E0;color:var(--orange)}
-        .ma-btn.take{background:var(--blue);color:white}
-        .ma-btn.taken{background:var(--green);color:white}
-        .ma-btn:active{opacity:0.7}
-        .dose-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-        .dose-preview{background:var(--gray6);border-radius:12px;padding:12px 14px;margin:8px 0 16px;font-size:15px;color:var(--text3);text-align:center}
-        .dose-preview strong{color:var(--cyan);font-size:18px}
-        .dose-presets{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:16px}
-        .dose-preset{border:none;border-radius:12px;background:var(--gray6);color:var(--blue);font-size:14px;font-weight:700;padding:10px 6px;cursor:pointer}
-        .dose-preset:active{background:var(--gray5)}
-        .day-dose-list{max-height:52vh;overflow-y:auto;margin:4px 0 16px;padding-right:2px}
-        .day-dose-card{background:var(--gray6);border-radius:14px;padding:14px;margin-bottom:10px}
-        .day-dose-head{display:flex;align-items:center;gap:10px;margin-bottom:10px}
-        .day-dose-icon{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
-        .day-dose-name{font-size:16px;font-weight:700}
-        .day-dose-meta{font-size:12px;color:var(--text3);margin-top:2px}
-        .day-dose-fields{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-        .day-dose-fields.single{grid-template-columns:1fr}
-        .day-dose-field label{display:block;font-size:12px;font-weight:600;color:var(--text3);margin-bottom:5px}
-        .day-dose-field input{width:100%;padding:10px 12px;border:1px solid var(--gray5);border-radius:10px;background:white;font-size:15px;outline:none}
-        .day-dose-field input:focus{border-color:var(--blue)}
-        .day-dose-preview{font-size:13px;color:var(--text3);margin-top:8px}
-        .day-dose-preview strong{color:var(--cyan)}
+        /* Stepper */
+        .stepper{display:flex;align-items:center;gap:2px;background:var(--card2);border-radius:999px;padding:4px;flex-shrink:0}
+        .stepper button{width:32px;height:32px;border-radius:50%;background:var(--card);box-shadow:var(--shadow);font-size:19px;font-weight:600;color:var(--accent);display:flex;align-items:center;justify-content:center;line-height:1}
+        .stepper button:active{transform:scale(.88)}
+        .stepper b{min-width:30px;text-align:center;font-size:16px;font-weight:700}
 
-        .recorded-card{background:var(--gray6);border-radius:16px;padding:14px 20px;margin-bottom:8px}
-        .recorded-item{display:flex;align-items:center;gap:8px;padding:4px 0;font-size:15px}
-        .recorded-item .ri-check{color:var(--green);font-size:16px}
-        .recorded-item .ri-dose{font-size:13px;color:var(--text3);margin-left:auto}
-
-        /* Add Med Button */
-        .add-med-btn{display:flex;align-items:center;gap:10px;padding:14px 20px;background:var(--gray6);border-radius:16px;margin:12px 20px;border:none;width:calc(100% - 40px);cursor:pointer;font-size:17px;color:var(--blue);font-weight:500}
-        .add-med-btn:active{background:var(--gray5)}
-
-        /* Med Manage Card */
-        .med-manage{background:var(--gray6);border-radius:16px;padding:16px 20px;margin-bottom:10px;display:flex;align-items:center;gap:14px;cursor:pointer}
-        .med-manage:active{background:var(--gray5)}
-        .med-manage .mm-icon{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:24px}
-        .med-manage .mm-info{flex:1}
-        .med-manage .mm-name{font-size:17px;font-weight:600}
-        .med-manage .mm-dose{font-size:13px;color:var(--text3);margin-top:2px}
-        .med-manage .mm-count{font-size:13px;margin-top:2px}
-        .med-manage .mm-arrow{color:var(--gray3);font-size:18px}
-
-        /* Tab Bar */
-        .tab-bar{position:fixed;bottom:0;left:0;right:0;background:rgba(249,249,249,0.94);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-top:0.5px solid rgba(0,0,0,0.12);display:flex;padding:6px 0 calc(6px + var(--sb));z-index:100}
-        .tab-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 0;border:none;background:none;cursor:pointer}
-        .tab-item .t-icon{font-size:22px;color:var(--gray)}
-        .tab-item .t-label{font-size:10px;font-weight:500;color:var(--gray)}
-        .tab-item.active .t-icon,.tab-item.active .t-label{color:var(--blue)}
-
-        .page{display:none}.page.active{display:block}
+        /* Chips */
+        .chips{display:flex;gap:8px;overflow-x:auto;padding:2px 16px 6px;margin-bottom:10px;scrollbar-width:none}
+        .chips::-webkit-scrollbar{display:none}
+        .chip{flex-shrink:0;padding:8px 14px;border-radius:999px;background:var(--card);box-shadow:var(--shadow);font-size:13px;font-weight:600;color:var(--t2);display:flex;align-items:center;gap:6px}
+        .chip i{width:8px;height:8px;border-radius:50%}
+        .chip.on{background:var(--t1);color:var(--bg)}
 
         /* Calendar */
-        .cal-page-header{padding:52px 20px 10px}
-        .cal-page-header h1{font-size:34px;font-weight:700}
-        .cal-nav{display:flex;align-items:center;justify-content:space-between;padding:8px 20px}
-        .cal-nav button{width:32px;height:32px;border-radius:50%;border:none;background:var(--gray6);color:var(--blue);font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center}
-        .cal-nav .cn-title{font-size:17px;font-weight:600}
-        .cal-grid{margin:0 16px;background:white;border-radius:16px;padding:12px 16px;box-shadow:0 1px 4px rgba(0,0,0,0.04)}
-        .cal-weekdays{display:grid;grid-template-columns:repeat(7,1fr)}
-        .cal-wd{text-align:center;font-size:11px;font-weight:600;color:var(--text3);padding:6px 0}
-        .cal-days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
-        .cal-d{text-align:center;padding:8px 4px;font-size:13px;border-radius:8px;cursor:pointer;position:relative}
-        .cal-d.empty{cursor:default}
-        .cal-d.taken{color:var(--cyan);font-weight:700}
-        .cal-d.taken::after{content:'';display:block;width:6px;height:6px;border-radius:50%;background:var(--cyan);margin:3px auto 0}
-        .cal-d.today{font-weight:700;color:var(--blue)}
-        .cal-d.taken.today{color:var(--blue)}
-        .cal-d.taken.today::after{background:var(--blue)}
-        .cal-d:active:not(.empty){opacity:0.6}
-        .cal-stats{margin:16px 20px;background:var(--gray6);border-radius:16px;padding:16px 20px;display:flex;justify-content:space-between}
-        .cal-stat-item{text-align:center}
-        .cal-stat-item .cs-value{font-size:22px;font-weight:700;color:var(--cyan)}
-        .cal-stat-item .cs-label{font-size:12px;color:var(--text3);margin-top:2px}
-
-        /* Cal Med Filter */
-        .cal-filter{display:flex;gap:8px;padding:8px 20px;overflow-x:auto;-webkit-overflow-scrolling:touch}
-        .cal-filter::-webkit-scrollbar{display:none}
-        .cf-btn{padding:6px 14px;border-radius:20px;border:none;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;background:var(--gray6);color:var(--text1)}
-        .cf-btn.active{background:var(--cyan);color:white}
+        .mnav{display:flex;align-items:center;justify-content:space-between;padding:14px 14px 4px}
+        .mnav b{font-size:17px;font-weight:700}
+        .nav-btn{width:34px;height:34px;border-radius:50%;background:var(--card2);color:var(--t2);display:flex;align-items:center;justify-content:center}
+        .nav-btn svg{width:18px;height:18px}
+        .nav-btn:active{transform:scale(.9)}
+        .cal{padding:4px 8px 12px}
+        .cal-w,.cal-g{display:grid;grid-template-columns:repeat(7,1fr)}
+        .cal-w div{text-align:center;font-size:12px;font-weight:600;color:var(--t3);padding:8px 0}
+        .cal-w div:first-child{color:var(--red)}
+        .cal-w div:last-child{color:var(--accent)}
+        .cd{height:50px;display:flex;flex-direction:column;align-items:center;padding-top:3px;gap:3px;cursor:pointer}
+        .cd .num{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;transition:transform .12s}
+        .cd.today .num{box-shadow:inset 0 0 0 2px var(--accent);color:var(--accent);font-weight:800}
+        .cd.fill .num{background:var(--c);color:#fff;font-weight:700}
+        .cd.fill.today .num{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--accent);color:#fff}
+        .cd .dots{display:flex;gap:2px;height:5px}
+        .cd .dots i{width:5px;height:5px;border-radius:50%}
+        .cd.empty{cursor:default}
+        .cd:not(.empty):active .num{transform:scale(.88)}
+        .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+        .tile{padding:16px 8px;text-align:center}
+        .tile b{display:block;font-size:24px;font-weight:800;color:var(--accent);letter-spacing:-.03em}
+        .tile span{font-size:12px;color:var(--t3);font-weight:600}
 
         /* Stats */
-        .stats-header{padding:52px 20px 10px}
-        .stats-header h1{font-size:34px;font-weight:700}
-        .stats-content{padding:0 20px}
-        .chart-card{background:var(--gray6);border-radius:16px;padding:20px;margin-bottom:16px}
-        .chart-card .cc-title{font-size:13px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:0.3px}
-        .chart-card .cc-value{font-size:34px;font-weight:700;color:var(--cyan);margin:4px 0 16px}
-        .year-nav{display:flex;align-items:center;justify-content:center;gap:16px;margin-bottom:12px}
-        .year-nav button{width:28px;height:28px;border-radius:50%;border:none;background:rgba(0,0,0,0.05);color:var(--blue);font-size:12px;cursor:pointer}
-        .year-nav span{font-size:17px;font-weight:600;min-width:60px;text-align:center}
-        .chart-wrap{display:flex;gap:6px}
-        .y-axis{display:flex;flex-direction:column;justify-content:space-between;height:100px;font-size:10px;color:var(--text3);text-align:right;min-width:18px}
-        .bar-chart{flex:1;display:flex;align-items:flex-end;height:100px;gap:4px}
-        .bar-item{flex:1;display:flex;flex-direction:column;align-items:center;height:100%;justify-content:flex-end;position:relative;cursor:pointer}
-        .bar-callout{position:absolute;background:rgba(0,0,0,0.82);color:white;padding:5px 9px;border-radius:8px;font-size:12px;font-weight:700;white-space:nowrap;left:50%;transform:translateX(-50%);z-index:20;pointer-events:none;animation:fadeIn 0.15s ease}
-        .bar-callout::after{content:'';position:absolute;top:100%;left:50%;transform:translateX(-50%);border:5px solid transparent;border-top-color:rgba(0,0,0,0.82)}
-        @keyframes fadeIn{from{opacity:0;transform:translateX(-50%) translateY(-4px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}
-        .bar-fill{width:100%;max-width:22px;background:var(--cyan);border-radius:4px 4px 0 0;transition:height 0.4s ease}
-        .bar-lbl{font-size:10px;color:var(--text3);margin-top:6px;text-align:center}
-        .year-list{background:var(--gray6);border-radius:16px;overflow:hidden;margin-bottom:16px}
-        .yl-item{display:flex;justify-content:space-between;padding:14px 20px;border-bottom:0.5px solid var(--gray5);font-size:17px}
-        .yl-item:last-child{border:none}.yl-item .yl-val{color:var(--cyan);font-weight:600}
-        .goal-card{background:var(--gray6);border-radius:16px;padding:20px;margin-bottom:16px}
-        .goal-card .gc-title{font-size:13px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:0.3px}
-        .goal-card .gc-sub{font-size:12px;color:var(--text3);margin-top:3px;margin-bottom:16px}
-        .goal-card .gc-sub #gcCurrent{color:var(--cyan);font-weight:600}
-        .gc-goal{margin-bottom:14px}
-        .gc-goal:last-child{margin-bottom:0}
-        .gc-goal-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px}
-        .gc-goal-name{font-size:15px;font-weight:600}
-        .gc-goal-note{font-size:11px;color:var(--text3)}
-        .gc-goal-vals{font-size:12px;color:var(--text3);margin-bottom:5px}
-        .gc-bar{height:8px;background:rgba(0,0,0,0.08);border-radius:4px;overflow:hidden}
-        .gc-bar-fill{height:100%;width:0;background:var(--cyan);border-radius:4px;transition:width 0.5s ease}
-        .stats-bottom-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px}
-        .interval-card,.med-total-card{background:var(--gray6);border-radius:16px;padding:18px}
-        .interval-card .ic-title{font-size:13px;font-weight:600;color:var(--text3);text-transform:uppercase;margin-bottom:8px}
-        .interval-card .ic-val{font-size:30px;font-weight:700;color:var(--cyan)}
-        .interval-card .ic-sub{font-size:13px;color:var(--text3);margin-top:4px}
-        .med-total-card .mt-title{font-size:13px;font-weight:600;color:var(--text3);text-transform:uppercase;margin-bottom:8px}
-        .mt-list{display:flex;flex-direction:column;gap:8px}
-        .mt-item{display:flex;justify-content:space-between;gap:8px;font-size:13px;line-height:1.25}
-        .mt-name{font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-        .mt-val{color:var(--cyan);font-weight:700;white-space:nowrap}
+        .st-h{display:flex;justify-content:space-between;align-items:center;gap:8px}
+        .st-t{font-size:14px;font-weight:600;color:var(--t2)}
+        .ynav{display:flex;align-items:center;gap:4px}
+        .ynav b{font-size:15px;font-weight:700;min-width:48px;text-align:center}
+        .ynav .nav-btn{width:30px;height:30px}
+        .big{font-size:34px;font-weight:800;letter-spacing:-.04em;margin-top:6px;line-height:1.15}
+        .big small{font-size:17px;font-weight:700;color:var(--t2);margin-left:2px}
+        .cmp{font-size:13px;color:var(--t2);margin-top:4px;min-height:18px}
+        .chart{position:relative;height:150px;margin:20px 0 0 30px}
+        .gl{position:absolute;left:0;right:0;border-top:1px dashed var(--line)}
+        .gl span{position:absolute;left:-32px;top:-8px;width:26px;text-align:right;font-size:10px;color:var(--t3);font-weight:500}
+        .bars{position:absolute;inset:0;display:flex;align-items:flex-end;gap:5px}
+        .bc{flex:1;height:100%;display:flex;align-items:flex-end;justify-content:center;position:relative;cursor:pointer}
+        .bar,.stack{width:100%;max-width:20px;border-radius:7px 7px 3px 3px;animation:grow .55s cubic-bezier(.2,.8,.2,1) both;transform-origin:bottom}
+        .bar{background:var(--accent)}
+        .chart.has-now .bar{opacity:.42}
+        .chart.has-now .bar.now,.bc.sel .bar{opacity:1}
+        .stack{overflow:hidden;display:flex;flex-direction:column;gap:2px}
+        .stack i{display:block;min-height:2px}
+        @keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+        .xl{display:flex;gap:5px;margin:8px 0 0 30px}
+        .xl span{flex:1;text-align:center;font-size:10px;color:var(--t3);font-weight:600}
+        .callout{position:absolute;left:50%;transform:translateX(-50%);background:var(--t1);color:var(--bg);font-size:12px;font-weight:700;padding:6px 10px;border-radius:9px;white-space:nowrap;z-index:5;pointer-events:none;animation:pop .16s ease}
+        .callout::after{content:'';position:absolute;top:100%;left:50%;transform:translateX(-50%);border:5px solid transparent;border-top-color:var(--t1)}
+        .callout.l{left:0;transform:none;animation:popn .16s ease}
+        .callout.l::after{left:10px;transform:none}
+        .callout.r{left:auto;right:0;transform:none;animation:popn .16s ease}
+        .callout.r::after{left:auto;right:5px;transform:none}
+        @keyframes pop{from{opacity:0;transform:translate(-50%,4px)}to{opacity:1;transform:translate(-50%,0)}}
+        @keyframes popn{from{opacity:0}to{opacity:1}}
+        .g-row{margin-top:16px}
+        .g-rh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px;margin-bottom:7px}
+        .g-rh b{font-size:14px;font-weight:700}
+        .g-rh b em{font-style:normal;color:var(--green-t);margin-left:4px}
+        .g-rh span{color:var(--t3);text-align:right}
+        .track{height:10px;border-radius:999px;background:var(--card2);overflow:hidden}
+        .fill{height:100%;width:0;border-radius:999px;background:var(--accent);transition:width .8s cubic-bezier(.2,.8,.2,1)}
+        .fill.ok{background:var(--green)}
+        .yrow{display:grid;grid-template-columns:52px 1fr auto;align-items:center;gap:12px;padding:14px 16px;position:relative;cursor:pointer}
+        .yrow+.yrow::before{content:'';position:absolute;top:0;left:16px;right:0;height:1px;background:var(--line)}
+        .yrow:active{background:var(--card2)}
+        .yrow .y{font-size:15px;font-weight:600}
+        .yrow .v{font-size:15px;font-weight:700;color:var(--accent);min-width:56px;text-align:right}
+        .ybar{height:8px;border-radius:999px;background:var(--card2);overflow:hidden}
+        .ybar i{display:block;height:100%;background:var(--accent);opacity:.5;border-radius:999px}
+        .yrow.cur .ybar i{opacity:1}
+        .yrow.cur .y{color:var(--accent)}
+        .legend{display:flex;gap:14px;font-size:12px;color:var(--t2);margin-top:6px}
+        .legend i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+        .kvs{margin-top:16px;border-top:1px solid var(--line)}
+        .kv{display:flex;justify-content:space-between;padding:12px 0;font-size:14px}
+        .kv+.kv{border-top:1px solid var(--line)}
+        .kv b{font-weight:700;color:var(--accent)}
+        .mini-v{font-size:32px;font-weight:800;color:var(--accent);letter-spacing:-.03em;margin-top:6px}
+        .mini-s{font-size:13px;color:var(--t3);margin-top:2px}
 
         /* Settings */
-        .settings-header{padding:52px 20px 10px}
-        .settings-header h1{font-size:34px;font-weight:700}
-        .settings-content{padding:0 20px}
-        .settings-group{background:var(--gray6);border-radius:16px;overflow:hidden;margin-bottom:16px}
-        .sg-item{display:flex;align-items:center;padding:14px 20px;border-bottom:0.5px solid var(--gray5);cursor:pointer;font-size:17px}
-        .sg-item:last-child{border:none}.sg-item:active{background:rgba(0,0,0,0.03)}
-        .sg-item .sg-icon{width:30px;height:30px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:15px;margin-right:14px;color:white}
-        .sg-item .sg-label{flex:1}.sg-item .sg-arrow{color:var(--gray3);font-size:14px}
-        .sg-item.danger .sg-label{color:var(--red)}
-        .settings-footer{text-align:center;padding:20px;font-size:13px;color:var(--text3)}
+        .set-row{display:flex;align-items:center;gap:14px;padding:14px 16px;cursor:pointer;position:relative}
+        .set-row+.set-row::before{content:'';position:absolute;top:0;left:62px;right:0;height:1px;background:var(--line)}
+        .set-row:active{background:var(--card2)}
+        .set-ico{width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;color:#fff;flex-shrink:0}
+        .set-ico svg{width:18px;height:18px}
+        .set-row .lb{flex:1;min-width:0}
+        .set-row .lb b{display:block;font-size:16px;font-weight:600}
+        .set-row .lb span{display:block;font-size:12px;color:var(--t3);margin-top:1px}
+        .set-row.danger .lb b{color:var(--red)}
+        .foot{text-align:center;font-size:12px;color:var(--t3);padding:26px 0 8px;line-height:1.7}
 
-        /* Alcohol */
-        .alcohol-card{background:var(--gray6);border-radius:16px;margin-bottom:12px;overflow:hidden}
-        .alc-row{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:0.5px solid rgba(0,0,0,0.06)}
-        .alc-row:last-child{border-bottom:none}
-        .alc-info{display:flex;align-items:center;gap:14px}
-        .alc-icon{font-size:26px}
-        .alc-name{font-size:15px;font-weight:600}
-        .alc-count{font-size:13px;color:var(--text3);margin-top:2px}
-        .alc-btns{display:flex;gap:8px;align-items:center}
-        .alc-btns button{width:34px;height:34px;border-radius:50%;border:none;background:var(--blue);color:white;font-size:20px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;line-height:1}
-        .alc-btns button:active{opacity:0.7}
-        .alc-stats-card{background:var(--gray6);border-radius:16px;padding:20px;margin-bottom:16px}
-        .alc-stat-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;font-size:15px;border-bottom:0.5px solid rgba(0,0,0,0.06)}
-        .alc-stat-row:last-child{border-bottom:none}
-        .alc-stat-val{color:var(--cyan);font-weight:600}
-        .alc-legend{display:flex;gap:16px;font-size:12px;color:var(--text3);margin-bottom:12px}
-        .leg-dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:middle}
-        .bar-stack-wrap{width:100%;max-width:22px;display:flex;flex-direction:column;border-radius:4px 4px 0 0;overflow:hidden}
-        .bar-beer{background:#FFB800;width:100%}
-        .bar-soju{background:#34C759;width:100%}
+        /* Tab bar */
+        .tabbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + var(--sb));width:calc(100% - 24px);max-width:520px;height:66px;border-radius:24px;background:var(--tabbg);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);box-shadow:0 10px 30px rgba(0,0,0,.12),0 0 0 1px var(--line);display:flex;padding:0 6px;z-index:100}
+        .tab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--t3);font-size:11px;font-weight:600}
+        .tab svg{width:24px;height:24px}
+        .tab.on{color:var(--accent)}
+        .tab:active{transform:scale(.92)}
 
-        /* Modal & Sheet */
-        .modal-overlay{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.4);z-index:200;align-items:flex-end;justify-content:center}
-        .modal-overlay.active{display:flex}
-        .modal-sheet{background:white;border-radius:20px 20px 0 0;padding:24px 20px calc(24px + var(--sb));width:100%;max-width:500px;animation:slideUp 0.3s ease;max-height:80vh;overflow-y:auto}
-        @keyframes slideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
-        .modal-sheet h3{font-size:20px;font-weight:700;text-align:center;margin-bottom:16px}
-        .modal-sheet p{font-size:15px;color:var(--text3);text-align:center;margin-bottom:24px}
+        /* Sheet */
+        .overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:200;display:none;align-items:flex-end;justify-content:center}
+        .overlay.on{display:flex;animation:fade .2s ease}
+        @keyframes fade{from{opacity:0}to{opacity:1}}
+        .sheet{background:var(--sheet);border-radius:28px 28px 0 0;padding:10px 20px calc(22px + var(--sb));width:100%;max-width:560px;max-height:88vh;overflow-y:auto;animation:up .32s cubic-bezier(.2,.8,.2,1)}
+        @keyframes up{from{transform:translateY(100%)}to{transform:none}}
+        .grab{width:40px;height:5px;border-radius:3px;background:var(--t3);opacity:.35;margin:0 auto 6px}
+        .sheet h3{font-size:20px;font-weight:800;text-align:center;margin:12px 0 20px;letter-spacing:-.025em}
+        .sheet .msg{font-size:15px;color:var(--t2);text-align:center;margin:-6px 0 22px;line-height:1.5}
+        .fg{margin-bottom:14px}
+        .fl{display:block;font-size:13px;font-weight:600;color:var(--t2);margin:0 0 6px 4px}
+        .fi{width:100%;padding:14px 16px;border:1.5px solid transparent;border-radius:14px;font-size:16px;background:var(--input);color:var(--t1);outline:none;-webkit-appearance:none;appearance:none}
+        .fi:focus{border-color:var(--accent)}
+        select.fi{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239AA0AC' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:18px;padding-right:40px}
+        .colors{display:flex;gap:12px;flex-wrap:wrap;padding:4px}
+        .co{width:34px;height:34px;border-radius:50%;cursor:pointer;transition:box-shadow .15s}
+        .co.sel{box-shadow:0 0 0 3px var(--sheet),0 0 0 5px var(--t1)}
+        .mb{display:block;width:100%;padding:16px;border-radius:16px;font-size:16px;font-weight:700;margin-top:8px}
+        .mb.pri{background:var(--accent);color:#fff}
+        .mb.dan{background:rgba(240,68,56,.12);color:var(--red)}
+        .mb.can{background:var(--input);color:var(--t2)}
+        .mb:active{transform:scale(.98)}
+        .presets{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
+        .preset{padding:11px 4px;border-radius:12px;background:var(--accent-soft);color:var(--accent);font-size:14px;font-weight:700}
+        .preset:active{transform:scale(.95)}
+        .preview,.info{background:var(--input);border-radius:14px;padding:13px;text-align:center;font-size:14px;color:var(--t2);margin-bottom:6px}
+        .preview strong,.info strong{color:var(--accent)}
+        .dd{background:var(--input);border-radius:18px;padding:14px;margin-bottom:10px}
+        .dd-h{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+        .dd-h .ico{width:34px;height:34px;border-radius:11px}
+        .dd-h .ico svg{width:18px;height:18px}
+        .dd-f{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+        .dd-f.one{grid-template-columns:1fr}
+        .dd-f label{display:block;font-size:12px;font-weight:600;color:var(--t3);margin-bottom:5px}
+        .dd-f input{width:100%;padding:11px 12px;border-radius:11px;border:1.5px solid transparent;background:var(--card);color:var(--t1);font-size:15px;outline:none}
+        .dd-f input:focus{border-color:var(--accent)}
+        .dd-p{font-size:12px;color:var(--t3);margin-top:8px}
+        .dd-p strong{color:var(--accent)}
 
-        /* Form */
-        .form-group{margin-bottom:16px}
-        .form-label{font-size:13px;font-weight:600;color:var(--text3);text-transform:uppercase;margin-bottom:6px;display:block}
-        .form-input{width:100%;padding:14px 16px;border:1px solid var(--gray5);border-radius:12px;font-size:17px;background:var(--gray6);outline:none;font-family:inherit}
-        .form-input:focus{border-color:var(--blue)}
-        .form-select{width:100%;padding:14px 16px;border:1px solid var(--gray5);border-radius:12px;font-size:17px;background:var(--gray6);outline:none;font-family:inherit;appearance:none;cursor:pointer}
-        .form-select:focus{border-color:var(--blue)}
-
-        .color-picker{display:flex;gap:10px;flex-wrap:wrap}
-        .color-opt{width:40px;height:40px;border-radius:50%;border:3px solid transparent;cursor:pointer;display:flex;align-items:center;justify-content:center}
-        .color-opt.selected{border-color:var(--text1)}
-
-        .m-btn{width:100%;padding:16px;border:none;border-radius:14px;font-size:17px;font-weight:600;cursor:pointer;margin-bottom:8px}
-        .m-btn.primary{background:var(--blue);color:white}
-        .m-btn.danger{background:var(--red);color:white}
-        .m-btn.cancel{background:var(--gray6);color:var(--blue)}
-        .m-btn:active{opacity:0.7}
-
-        .toast{position:fixed;top:50px;left:50%;transform:translateX(-50%) translateY(-100px);background:rgba(0,0,0,0.78);backdrop-filter:blur(20px);color:white;padding:14px 24px;border-radius:14px;font-size:15px;font-weight:500;z-index:300;transition:transform 0.35s cubic-bezier(0.4,0,0.2,1)}
-        .toast.show{transform:translateX(-50%) translateY(0)}
+        .toast{position:fixed;top:calc(var(--st) + 14px);left:50%;transform:translate(-50%,-160%);background:var(--t1);color:var(--bg);padding:12px 20px;border-radius:999px;font-size:14px;font-weight:600;z-index:300;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .25s;box-shadow:0 8px 24px rgba(0,0,0,.18);white-space:nowrap;opacity:0;pointer-events:none}
+        .toast.on{transform:translate(-50%,0);opacity:1}
         input[type=file]{display:none}
     </style>
 </head>
 <body>
+<main class="app">
 
-    <!-- TODAY PAGE -->
-    <div class="page active" id="page-today">
-        <div class="top-bar">
-            <span class="title">투여약</span>
-            <button class="tb-right" onclick="openAddMed()">＋ 약 추가</button>
-        </div>
-        <div class="date-header">
-            <div class="date-text" id="todayDateText"></div>
-            <div class="date-arrow">▼</div>
-        </div>
-        <div class="week-strip" id="weekStrip"></div>
-        <div class="divider"></div>
-        <div class="section">
-            <div class="section-title">기록</div>
-            <div id="medCardList"></div>
-            <div class="section-subtitle">기록됨</div>
-            <div id="recordedList"></div>
-            <div id="noRecordMsg" style="font-size:15px;color:var(--text3);padding:12px 0;">오늘 복용 기록이 없어요</div>
-        </div>
-        <div class="divider"></div>
-        <div class="section">
-            <div class="section-title">음주 기록 (오늘)</div>
-            <div class="alcohol-card">
-                <div class="alc-row">
-                    <div class="alc-info">
-                        <span class="alc-icon">🍺</span>
-                        <div>
-                            <div class="alc-name">맥주 500cc</div>
-                            <div class="alc-count" id="todayBeer">0잔</div>
-                        </div>
+    <!-- 요약 -->
+    <section class="page active" id="page-today">
+        <header class="hdr">
+            <div><div class="sub" id="todaySub"></div><h1>요약</h1></div>
+            <button class="icon-btn" onclick="openAddMed()" aria-label="약 추가"><span data-i="plus"></span></button>
+        </header>
+        <div class="wrap">
+            <div class="hero" id="hero" style="display:none">
+                <div class="hero-top">
+                    <div>
+                        <div class="hero-lbl" id="heroName"></div>
+                        <div class="hero-val" id="heroMg"></div>
+                        <div class="hero-sub" id="heroSub"></div>
                     </div>
-                    <div class="alc-btns">
-                        <button onclick="changeAlcohol('beer',-1)">−</button>
-                        <button onclick="changeAlcohol('beer',1)">+</button>
+                    <div class="ring">
+                        <svg viewBox="0 0 88 88"><circle cx="44" cy="44" r="36" stroke="rgba(255,255,255,.25)" stroke-width="8" fill="none"/><circle id="heroRing" cx="44" cy="44" r="36" stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round" stroke-dasharray="226.2" stroke-dashoffset="226.2"/></svg>
+                        <div class="rv" id="heroRingVal"></div>
                     </div>
                 </div>
-                <div class="alc-row">
-                    <div class="alc-info">
-                        <span class="alc-icon">🥃</span>
-                        <div>
-                            <div class="alc-name">소주</div>
-                            <div class="alc-count" id="todaySoju">0잔</div>
-                        </div>
+                <div class="hero-stats">
+                    <div class="hs"><b id="hsLast">-</b><span>마지막 복용</span></div>
+                    <div class="hs"><b id="hsYear">-</b><span>올해</span></div>
+                    <div class="hs"><b id="hsGap">-</b><span>최근 평균 간격</span></div>
+                </div>
+            </div>
+            <div class="week" id="weekStrip"></div>
+
+            <div class="sec-h"><h2>오늘 복용</h2><span id="todayCount"></span></div>
+            <div class="card list" id="medCardList"></div>
+
+            <div class="sec-h"><h2>오늘 음주</h2></div>
+            <div class="card list">
+                <div class="row">
+                    <div class="ico emoji" style="background:rgba(255,184,0,.16)">🍺</div>
+                    <div class="ri"><div class="rn">맥주</div><div class="rd">500cc 한 잔 기준</div></div>
+                    <div class="stepper"><button onclick="changeAlcohol('beer',-1)" aria-label="맥주 빼기">−</button><b id="todayBeer">0</b><button onclick="changeAlcohol('beer',1)" aria-label="맥주 더하기">+</button></div>
+                </div>
+                <div class="row">
+                    <div class="ico emoji" style="background:rgba(52,199,89,.16)">🥃</div>
+                    <div class="ri"><div class="rn">소주</div><div class="rd">한 잔 기준</div></div>
+                    <div class="stepper"><button onclick="changeAlcohol('soju',-1)" aria-label="소주 빼기">−</button><b id="todaySoju">0</b><button onclick="changeAlcohol('soju',1)" aria-label="소주 더하기">+</button></div>
+                </div>
+            </div>
+
+            <div class="sec-h"><h2>내 약</h2><span>눌러서 편집</span></div>
+            <div class="card list" id="medSummaryList"></div>
+        </div>
+    </section>
+
+    <!-- 달력 -->
+    <section class="page" id="page-calendar">
+        <header class="hdr"><div><div class="sub">날짜를 누르면 기록을 고칠 수 있어요</div><h1>달력</h1></div></header>
+        <div class="chips" id="calFilter"></div>
+        <div class="wrap">
+            <div class="card">
+                <div class="mnav">
+                    <button class="nav-btn" onclick="changeCalMonth(-1)" aria-label="이전 달"><span data-i="chevL"></span></button>
+                    <b id="calTitle"></b>
+                    <button class="nav-btn" onclick="changeCalMonth(1)" aria-label="다음 달"><span data-i="chevR"></span></button>
+                </div>
+                <div class="cal">
+                    <div class="cal-w"><div>일</div><div>월</div><div>화</div><div>수</div><div>목</div><div>금</div><div>토</div></div>
+                    <div class="cal-g" id="calDays"></div>
+                </div>
+            </div>
+            <div class="tiles">
+                <div class="card tile"><b id="calMC">0</b><span>이번 달 복용일</span></div>
+                <div class="card tile"><b id="calYC">0</b><span>올해 복용일</span></div>
+                <div class="card tile"><b id="calAC">0</b><span>전체 복용일</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 통계 -->
+    <section class="page" id="page-stats">
+        <header class="hdr"><div><div class="sub">복용 패턴을 한눈에</div><h1>통계</h1></div></header>
+        <div class="chips" id="statsFilter"></div>
+        <div class="wrap">
+            <div class="card pad" id="isoGoalCard" style="display:none;margin-bottom:12px">
+                <div class="st-t">이소티논 누적 복용량</div>
+                <div class="big" id="gcCurrent"></div>
+                <div class="cmp" id="gcPerKg"></div>
+                <div id="gcRows"></div>
+            </div>
+            <div class="card pad">
+                <div class="st-h">
+                    <div class="st-t">월별 복용량</div>
+                    <div class="ynav">
+                        <button class="nav-btn" onclick="changeStatsYear(-1)" aria-label="이전 해"><span data-i="chevL"></span></button>
+                        <b id="statsYear"></b>
+                        <button class="nav-btn" onclick="changeStatsYear(1)" aria-label="다음 해"><span data-i="chevR"></span></button>
                     </div>
-                    <div class="alc-btns">
-                        <button onclick="changeAlcohol('soju',-1)">−</button>
-                        <button onclick="changeAlcohol('soju',1)">+</button>
-                    </div>
+                </div>
+                <div class="big" id="statsTotal"></div>
+                <div class="cmp" id="statsCmp"></div>
+                <div class="chart" id="barChart"></div>
+                <div class="xl"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span></div>
+            </div>
+
+            <div class="sec-h"><h2>연도별</h2><span>누르면 그 해 그래프로</span></div>
+            <div class="card list" id="yearList"></div>
+
+            <div class="sec-h"><h2>복용 간격</h2></div>
+            <div class="card pad">
+                <div class="st-t">평균 복용 간격</div>
+                <div class="mini-v" id="avgInterval">-</div>
+                <div class="mini-s" id="intervalSub"></div>
+            </div>
+
+            <div class="sec-h"><h2>약별 전체 복용량</h2></div>
+            <div class="card list" id="medTotalList"></div>
+
+            <div class="sec-h"><h2>음주</h2></div>
+            <div class="card pad">
+                <div class="st-t">월별 음주량 · <span id="alcStatYear"></span></div>
+                <div class="big" id="alcTotalCount">0잔</div>
+                <div class="legend"><span><i style="background:#FFB800"></i>맥주 500cc</span><span><i style="background:#34C759"></i>소주</span></div>
+                <div class="chart" id="alcBarChart"></div>
+                <div class="xl"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span></div>
+                <div class="kvs">
+                    <div class="kv"><span>🍺 맥주 총합</span><b id="alcStatBeer">0잔</b></div>
+                    <div class="kv"><span>🥃 소주 총합</span><b id="alcStatSoju">0잔</b></div>
+                    <div class="kv"><span>📅 음주한 날</span><b id="alcStatDays">0일</b></div>
                 </div>
             </div>
         </div>
-        <div class="divider"></div>
-        <div class="section" style="padding-bottom:20px">
-            <div class="section-title">사용자의 투여약</div>
-            <div id="medSummaryList"></div>
+    </section>
+
+    <!-- 설정 -->
+    <section class="page" id="page-settings">
+        <header class="hdr"><div><div class="sub">기록은 이 기기에만 저장돼요</div><h1>설정</h1></div></header>
+        <div class="wrap">
+            <div class="sec-h"><h2>데이터</h2></div>
+            <div class="card list">
+                <div class="set-row" onclick="exportData()">
+                    <div class="set-ico" style="background:#22C55E"><span data-i="download"></span></div>
+                    <div class="lb"><b>데이터 백업</b><span>약·복용·음주 기록을 파일로 저장</span></div>
+                    <span class="chev" data-i="chevR"></span>
+                </div>
+                <div class="set-row" onclick="importBackup()">
+                    <div class="set-ico" style="background:#F79009"><span data-i="upload"></span></div>
+                    <div class="lb"><b>백업 복원</b><span>백업 파일에서 불러오기</span></div>
+                    <span class="chev" data-i="chevR"></span>
+                </div>
+                <div class="set-row" onclick="importOldData()">
+                    <div class="set-ico" style="background:#2F7BF6"><span data-i="history"></span></div>
+                    <div class="lb"><b>기존 기록 불러오기</b><span>예전 이소티논 기록 합치기</span></div>
+                    <span class="chev" data-i="chevR"></span>
+                </div>
+            </div>
+            <div class="sec-h"><h2>위험 구역</h2></div>
+            <div class="card list">
+                <div class="set-row danger" onclick="confirmReset()">
+                    <div class="set-ico" style="background:#F04438"><span data-i="trash"></span></div>
+                    <div class="lb"><b>전체 데이터 초기화</b><span>되돌릴 수 없어요</span></div>
+                    <span class="chev" data-i="chevR"></span>
+                </div>
+            </div>
+            <div class="foot">복용 기록 v3.0<br>백업 파일에는 약·복용·음주 기록이 모두 들어가요</div>
         </div>
-    </div>
+    </section>
+</main>
 
-    <!-- CALENDAR PAGE -->
-    <div class="page" id="page-calendar">
-        <div class="cal-page-header"><h1>달력</h1></div>
-        <div class="cal-filter" id="calFilter"></div>
-        <div class="cal-nav">
-            <button onclick="changeCalMonth(-1)">◀</button>
-            <span class="cn-title" id="calTitle"></span>
-            <button onclick="changeCalMonth(1)">▶</button>
-        </div>
-        <div class="cal-grid">
-            <div class="cal-weekdays">
-                <div class="cal-wd">일</div><div class="cal-wd">월</div><div class="cal-wd">화</div>
-                <div class="cal-wd">수</div><div class="cal-wd">목</div><div class="cal-wd">금</div><div class="cal-wd">토</div>
-            </div>
-            <div class="cal-days" id="calDays"></div>
-        </div>
-        <div class="cal-stats">
-            <div class="cal-stat-item"><div class="cs-value" id="calMC">0</div><div class="cs-label">이번 달</div></div>
-            <div class="cal-stat-item"><div class="cs-value" id="calYC">0</div><div class="cs-label">올해</div></div>
-            <div class="cal-stat-item"><div class="cs-value" id="calAC">0</div><div class="cs-label">전체</div></div>
-        </div>
-    </div>
+<nav class="tabbar">
+    <button class="tab on" data-page="today"><span data-i="home"></span>요약</button>
+    <button class="tab" data-page="calendar"><span data-i="cal"></span>달력</button>
+    <button class="tab" data-page="stats"><span data-i="chart"></span>통계</button>
+    <button class="tab" data-page="settings"><span data-i="sliders"></span>설정</button>
+</nav>
 
-    <!-- STATS PAGE -->
-    <div class="page" id="page-stats">
-        <div class="stats-header"><h1>통계</h1></div>
-        <div class="stats-content">
-            <div class="cal-filter" id="statsFilter" style="padding:0;margin-bottom:16px"></div>
-            <div class="goal-card" id="isoGoalCard" style="display:none">
-                <div class="gc-title">이소티논 누적 복용량 목표</div>
-                <div class="gc-sub">55kg × 120mg/kg = 6600mg 기준 · 현재 <span id="gcCurrent">0mg</span></div>
-                <div class="gc-goal">
-                    <div class="gc-goal-head">
-                        <span class="gc-goal-name">50%</span>
-                        <span class="gc-goal-note">3300mg</span>
-                    </div>
-                    <div class="gc-goal-vals" id="gcVals1">0mg / 3300mg · 0%</div>
-                    <div class="gc-bar"><div class="gc-bar-fill" id="gcBar1"></div></div>
-                </div>
-                <div class="gc-goal">
-                    <div class="gc-goal-head">
-                        <span class="gc-goal-name">75%</span>
-                        <span class="gc-goal-note">4950mg</span>
-                    </div>
-                    <div class="gc-goal-vals" id="gcVals2">0mg / 4950mg · 0%</div>
-                    <div class="gc-bar"><div class="gc-bar-fill" id="gcBar2"></div></div>
-                </div>
-                <div class="gc-goal">
-                    <div class="gc-goal-head">
-                        <span class="gc-goal-name">100%</span>
-                        <span class="gc-goal-note">6600mg</span>
-                    </div>
-                    <div class="gc-goal-vals" id="gcVals3">0mg / 6600mg · 0%</div>
-                    <div class="gc-bar"><div class="gc-bar-fill" id="gcBar3"></div></div>
-                </div>
-            </div>
-            <div class="chart-card">
-                <div class="cc-title">월별 복용량</div>
-                <div class="year-nav">
-                    <button onclick="changeStatsYear(-1)">◀</button>
-                    <span id="statsYear"></span>
-                    <button onclick="changeStatsYear(1)">▶</button>
-                </div>
-                <div class="cc-value" id="statsTotal">0알</div>
-                <div class="chart-wrap">
-                    <div class="y-axis" id="yAxis"></div>
-                    <div class="bar-chart" id="barChart"></div>
-                </div>
-            </div>
-            <div class="year-list" id="yearList"></div>
-            <div class="chart-card">
-                <div class="cc-title">월별 음주량 (<span id="alcStatYear"></span>)</div>
-                <div class="cc-value" id="alcTotalCount">0잔</div>
-                <div class="alc-legend">
-                    <span><span class="leg-dot" style="background:#FFB800"></span>맥주 500cc</span>
-                    <span><span class="leg-dot" style="background:#34C759"></span>소주</span>
-                </div>
-                <div class="chart-wrap">
-                    <div class="y-axis" id="alcYAxis"></div>
-                    <div class="bar-chart" id="alcBarChart"></div>
-                </div>
-                <div style="margin-top:14px;border-top:0.5px solid rgba(0,0,0,0.06);padding-top:12px">
-                    <div class="alc-stat-row">
-                        <span>🍺 맥주 총합</span>
-                        <span class="alc-stat-val" id="alcStatBeer">0잔</span>
-                    </div>
-                    <div class="alc-stat-row">
-                        <span>🥃 소주 총합</span>
-                        <span class="alc-stat-val" id="alcStatSoju">0잔</span>
-                    </div>
-                    <div class="alc-stat-row">
-                        <span>📅 음주한 날</span>
-                        <span class="alc-stat-val" id="alcStatDays">0일</span>
-                    </div>
-                </div>
-            </div>
-            <div class="stats-bottom-grid">
-                <div class="interval-card">
-                    <div class="ic-title">평균 복용 간격</div>
-                    <div class="ic-val" id="avgInterval">-</div>
-                    <div class="ic-sub" id="intervalSub"></div>
-                </div>
-                <div class="med-total-card">
-                    <div class="mt-title">약별 전체 복용량</div>
-                    <div class="mt-list" id="medTotalList"></div>
-                </div>
-            </div>
-        </div>
-    </div>
+<div class="overlay" id="modal" onclick="if(event.target===this)closeModal()">
+    <div class="sheet" id="modalContent"></div>
+</div>
+<div class="toast" id="toast"></div>
+<input type="file" id="fileInput" accept=".json,.txt">
 
-    <!-- SETTINGS PAGE -->
-    <div class="page" id="page-settings">
-        <div class="settings-header"><h1>설정</h1></div>
-        <div class="settings-content">
-            <div class="settings-group">
-                <div class="sg-item" onclick="importOldData()">
-                    <div class="sg-icon" style="background:var(--blue)">📥</div>
-                    <span class="sg-label">기존 기록 불러오기</span><span class="sg-arrow">›</span>
-                </div>
-                <div class="sg-item" onclick="exportData()">
-                    <div class="sg-icon" style="background:var(--green)">📤</div>
-                    <span class="sg-label">데이터 백업</span><span class="sg-arrow">›</span>
-                </div>
-                <div class="sg-item" onclick="importBackup()">
-                    <div class="sg-icon" style="background:var(--orange)">🔄</div>
-                    <span class="sg-label">백업 복원</span><span class="sg-arrow">›</span>
-                </div>
-            </div>
-            <div class="settings-group">
-                <div class="sg-item danger" onclick="confirmReset()">
-                    <div class="sg-icon" style="background:var(--red)">🗑</div>
-                    <span class="sg-label">전체 데이터 초기화</span><span class="sg-arrow">›</span>
-                </div>
-            </div>
-            <div class="settings-footer">복용 기록 v2.0<br>데이터는 이 기기에 저장됩니다</div>
-        </div>
-    </div>
+<script>
+const MEDS_KEY='isotinon_meds',RECS_KEY='isotinon_recs_v2',ALC_KEY='isotinon_alcohol';
+const MED_COLORS=['#5AC8FA','#FF9500','#FF3B30','#34C759','#AF52DE','#FF2D55','#007AFF','#5856D6'];
+const UNITS=[['알','알약/캡슐'],['회','크림/연고/점안액'],['포','가루약/유산균'],['ml','물약/시럽'],['매','패치']];
+const ISO_WEIGHT_KG=55,ISO_TARGET_MG_PER_KG=120,ISO_GOAL_RATIOS=[0.5,0.75,1];
+const WD=['일','월','화','수','목','금','토'];
+const BEER_C='#FFB800',SOJU_C='#34C759';
+const RING_C=226.2;
+const ICONS={
+    plus:'<path d="M12 5v14M5 12h14"/>',
+    pill:'<path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/>',
+    check:'<path d="M20 6 9 17l-5-5"/>',
+    x:'<path d="M18 6 6 18M6 6l12 12"/>',
+    chevR:'<path d="m9 18 6-6-6-6"/>',
+    chevL:'<path d="m15 18-6-6 6-6"/>',
+    home:'<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+    cal:'<rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+    chart:'<path d="M3 3v18h18"/><path d="M7 16v-4M12 16V8M17 16v-7"/>',
+    sliders:'<path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/>',
+    download:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5M12 15V3"/>',
+    upload:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5M12 3v12"/>',
+    history:'<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l4 2"/>',
+    trash:'<path d="M3 6h18M8 6V4h8v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>'
+};
+const $=id=>document.getElementById(id);
+const svg=n=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICONS[n]||''}</svg>`;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad2=n=>String(n).padStart(2,'0');
 
-    <!-- Tab Bar -->
-    <div class="tab-bar">
-        <button class="tab-item active" data-page="today"><span class="t-icon">♡</span><span class="t-label">요약</span></button>
-        <button class="tab-item" data-page="calendar"><span class="t-icon">▦</span><span class="t-label">달력</span></button>
-        <button class="tab-item" data-page="stats"><span class="t-icon">⊘</span><span class="t-label">통계</span></button>
-        <button class="tab-item" data-page="settings"><span class="t-icon">⋯</span><span class="t-label">설정</span></button>
-    </div>
+// ===== DATA =====
+function load(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}}
+function getMeds(){return load(MEDS_KEY,[{id:'iso',name:'이소티논',dosage:'10mg',color:'#5AC8FA',unit:'알',mgPerUnit:10}]);}
+function saveMeds(m){localStorage.setItem(MEDS_KEY,JSON.stringify(m));}
+let recCache=null,mapCache={};
+function getRecs(){if(!recCache)recCache=load(RECS_KEY,{});return recCache;}
+function saveRecs(r){recCache=r;mapCache={};localStorage.setItem(RECS_KEY,JSON.stringify(r));}
+function getAlcohol(){return load(ALC_KEY,{});}
+function saveAlcohol(a){localStorage.setItem(ALC_KEY,JSON.stringify(a));}
+function getDayAlcohol(d){return getAlcohol()[d]||{beer:0,soju:0};}
+const sortMap=m=>Object.fromEntries(Object.entries(m).sort(([a],[b])=>a.localeCompare(b)));
+function normalizeRecMap(e){
+    if(Array.isArray(e))return e.reduce((a,d)=>{a[d]=1;return a;},{});
+    if(e&&typeof e==='object')return sortMap(Object.fromEntries(Object.entries(e).map(([d,a])=>[d,Number(a)||1])));
+    return {};
+}
+function getMedRecMap(id){return mapCache[id]||(mapCache[id]=normalizeRecMap(getRecs()[id]));}
+function getMedRecs(id){return Object.keys(getMedRecMap(id));}
+function getMedRecEntries(id){return Object.entries(getMedRecMap(id));}
+function getMedAmount(id,d){return getMedRecMap(id)[d]||0;}
+function isTakenMed(id,d){return getMedAmount(id,d)>0;}
+function getMedTotalAmount(id){return getMedRecEntries(id).reduce((s,[,a])=>s+a,0);}
+function addMedRec(id,d,amount=1){const r=getRecs();const m=normalizeRecMap(r[id]);m[d]=Number(amount)||1;r[id]=sortMap(m);saveRecs(r);}
+function removeMedRec(id,d){const r=getRecs();const m=normalizeRecMap(r[id]);delete m[d];r[id]=m;saveRecs(r);}
+function dateStr(d){return`${d.getFullYear()}-${pad2(d.getMonth()+1)}-${pad2(d.getDate())}`;}
+function todayStr(){return dateStr(new Date());}
+function daysBetween(a,b){return Math.round((new Date(b)-new Date(a))/86400000);}
+function genId(){return'med_'+Date.now()+'_'+Math.random().toString(36).substr(2,4);}
 
-    <!-- Modal -->
-    <div class="modal-overlay" id="modal" onclick="if(event.target===this)closeModal()">
-        <div class="modal-sheet" id="modalContent"></div>
-    </div>
+// ===== FORMAT =====
+function fmtNum(v){const n=Number(v)||0;return Number.isInteger(n)?n.toLocaleString('ko-KR'):String(Number(n.toFixed(4)));}
+function formatPlainNumber(v){const n=Number(v)||0;return String(Number(n.toFixed(4)));}
+function formatAmount(v,unit='알'){return fmtNum(v)+unit;}
+function unitOf(m){const u=m?.unit||'알';return u==='횟수'?'회':u;}
+function getAggregateUnit(meds){const u=[...new Set(meds.map(unitOf))];return u.length===1?u[0]:'회';}
+function getMgPerUnit(m){const s=Number(m?.mgPerUnit);if(s>0)return s;const x=String(m?.dosage||'').match(/(\d+(?:\.\d+)?)\s*mg/i);return x?Number(x[1]):0;}
+function isIsoMed(m){const t=`${m?.id||''} ${m?.name||''}`.toLowerCase();return m?.id==='iso'||t.includes('이소')||t.includes('iso');}
+function formatMedDose(m,a){const b=formatAmount(a,unitOf(m));const k=getMgPerUnit(m);return k?`${b} (${formatAmount(a*k,'mg')})`:b;}
+function icoHTML(m){return`<div class="ico" style="background:${m.color}2E;color:${m.color}">${svg('pill')}</div>`;}
 
-    <div class="toast" id="toast"></div>
-    <input type="file" id="fileInput" accept=".json,.txt">
-
-    <script>
-    const MEDS_KEY='isotinon_meds';
-    const RECS_KEY='isotinon_recs_v2';
-    const ALC_KEY='isotinon_alcohol';
-    const MED_COLORS=['#5AC8FA','#FF9500','#FF3B30','#34C759','#AF52DE','#FF2D55','#007AFF','#5856D6'];
-    const ISO_WEIGHT_KG=55;
-    const ISO_TARGET_MG_PER_KG=120;
-    const ISO_GOAL_RATIOS=[0.5,0.75,1];
-
-    // ===== DATA =====
-    function getMeds(){
-        const d=localStorage.getItem(MEDS_KEY);
-        return d?JSON.parse(d):[{id:'iso',name:'이소티논',dosage:'20mg',color:'#5AC8FA'}];
+// ===== MIGRATION =====
+function migrateOldData(){
+    const old=localStorage.getItem('isotinon_records');
+    if(old&&!localStorage.getItem('isotinon_migrated_v2')){
+        try{const dates=JSON.parse(old);const r=getRecs();const m=normalizeRecMap(r.iso);dates.forEach(d=>{if(!m[d])m[d]=1;});r.iso=sortMap(m);saveRecs(r);}catch(e){}
+        localStorage.setItem('isotinon_migrated_v2','true');
     }
-    function saveMeds(m){localStorage.setItem(MEDS_KEY,JSON.stringify(m));}
-    function getRecs(){
-        const d=localStorage.getItem(RECS_KEY);
-        return d?JSON.parse(d):{};
-    }
-    function saveRecs(r){localStorage.setItem(RECS_KEY,JSON.stringify(r));}
-    function getAlcohol(){const d=localStorage.getItem(ALC_KEY);return d?JSON.parse(d):{};}
-    function saveAlcohol(a){localStorage.setItem(ALC_KEY,JSON.stringify(a));}
-    function getDayAlcohol(date){const a=getAlcohol();return a[date]||{beer:0,soju:0};}
-    function changeAlcohol(type,delta){
-        const a=getAlcohol();const today=todayStr();
-        if(!a[today])a[today]={beer:0,soju:0};
-        a[today][type]=Math.max(0,(a[today][type]||0)+delta);
-        if(a[today].beer===0&&a[today].soju===0)delete a[today];
-        saveAlcohol(a);renderToday();
-        if(delta>0)showToast(type==='beer'?'맥주 +1잔':'소주 +1잔');
-    }
-    function getMedRecs(medId){const r=getRecs();return r[medId]||[];}
-    function getAllDatesForMed(medId){return getMedRecs(medId);}
-    function isTakenMed(medId,date){return getMedRecs(medId).includes(date);}
-    function addMedRec(medId,date){
-        const r=getRecs();
-        if(!r[medId])r[medId]=[];
-        if(!r[medId].includes(date)){r[medId].push(date);r[medId].sort();}
-        saveRecs(r);
-    }
-    function removeMedRec(medId,date){
-        const r=getRecs();
-        if(r[medId])r[medId]=r[medId].filter(d=>d!==date);
-        saveRecs(r);
-    }
-    function dateStr(d){return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;}
-    function todayStr(){return dateStr(new Date());}
-    function genId(){return'med_'+Date.now()+'_'+Math.random().toString(36).substr(2,4);}
+}
 
-    // ===== MIGRATION =====
-    function migrateOldData(){
-        const old=localStorage.getItem('isotinon_records');
-        if(old&&!localStorage.getItem('isotinon_migrated_v2')){
-            const dates=JSON.parse(old);
-            const r=getRecs();
-            if(!r['iso'])r['iso']=[];
-            dates.forEach(d=>{if(!r['iso'].includes(d))r['iso'].push(d);});
-            r['iso'].sort();
-            saveRecs(r);
-            localStorage.setItem('isotinon_migrated_v2','true');
-        }
-    }
+// ===== NAV =====
+let curPage='today';
+document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>go(t.dataset.page)));
+function go(p){
+    curPage=p;
+    document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.page===p));
+    document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id==='page-'+p));
+    window.scrollTo(0,0);renderPage(p);
+}
+function renderPage(p){if(p==='today')renderToday();if(p==='calendar')renderCalendar();if(p==='stats')renderStats();}
+function renderAll(){renderToday();renderCalendar();renderStats();}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)renderPage(curPage);});
 
-    // ===== NAV =====
-    document.querySelectorAll('.tab-item').forEach(tab=>{
-        tab.addEventListener('click',()=>{
-            document.querySelectorAll('.tab-item').forEach(t=>t.classList.remove('active'));
-            document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-            tab.classList.add('active');
-            document.getElementById('page-'+tab.dataset.page).classList.add('active');
-            if(tab.dataset.page==='stats')renderStats();
-            if(tab.dataset.page==='calendar')renderCalendar();
-        });
+// ===== TODAY =====
+function renderHero(meds){
+    const iso=meds.find(isIsoMed);const el=$('hero');
+    if(!iso){el.style.display='none';return;}
+    el.style.display='';
+    const k=getMgPerUnit(iso)||10,unit=unitOf(iso);
+    const entries=getMedRecEntries(iso.id);
+    const total=entries.reduce((s,[,a])=>s+a,0),mg=total*k;
+    const std=ISO_WEIGHT_KG*ISO_TARGET_MG_PER_KG,pct=Math.min(100,mg/std*100);
+    $('heroName').textContent=`${iso.name} 누적 복용량`;
+    $('heroMg').innerHTML=`${fmtNum(mg)}<small>mg</small>`;
+    $('heroSub').textContent=`${formatAmount(total,unit)} · ${(mg/ISO_WEIGHT_KG).toFixed(1)}mg/kg (${ISO_WEIGHT_KG}kg 기준)`;
+    $('heroRingVal').innerHTML=`${Math.round(pct)}%<small>표준량 대비</small>`;
+    requestAnimationFrame(()=>{$('heroRing').style.strokeDashoffset=RING_C*(1-pct/100);});
+    const today=todayStr(),past=entries.map(([d])=>d).filter(d=>d<=today);
+    const last=past[past.length-1],ago=last?daysBetween(last,today):null;
+    $('hsLast').textContent=ago===null?'-':ago===0?'오늘':ago===1?'어제':`${ago}일 전`;
+    const y=today.slice(0,4)+'-';
+    $('hsYear').textContent=formatAmount(entries.reduce((s,[d,a])=>s+(d.startsWith(y)?a:0),0),unit);
+    const rec=past.slice(-11);
+    $('hsGap').textContent=rec.length>=2?(daysBetween(rec[0],rec[rec.length-1])/(rec.length-1)).toFixed(1)+'일':'-';
+}
+function renderToday(){
+    const now=new Date(),meds=getMeds(),today=todayStr();
+    $('todaySub').textContent=`${now.getMonth()+1}월 ${now.getDate()}일 ${WD[now.getDay()]}요일`;
+    renderHero(meds);
+    const wk=$('weekStrip');wk.innerHTML='';
+    for(let i=-3;i<=3;i++){
+        const d=new Date(now);d.setDate(d.getDate()+i);const ds=dateStr(d);
+        const any=meds.some(m=>isTakenMed(m.id,ds));
+        const b=document.createElement('button');
+        b.className='wd'+(i===0?' today':'');
+        b.innerHTML=`<span class="l">${i===0?'오늘':WD[d.getDay()]}</span><span class="n">${d.getDate()}</span><span class="d${any?' on':''}"></span>`;
+        b.onclick=()=>openDayDoseModal(ds);
+        wk.appendChild(b);
+    }
+    let taken=0;
+    $('medCardList').innerHTML=meds.map(m=>{
+        const a=getMedAmount(m.id,today);if(a>0)taken++;
+        return`<div class="row">${icoHTML(m)}
+            <div class="ri"><div class="rn">${esc(m.name)}</div><div class="rd">${esc(m.dosage||unitOf(m))}</div></div>
+            ${a>0?`<div class="done"><button class="chip-done" onclick="openDoseModal('${m.id}','${today}')">${svg('check')}${esc(formatMedDose(m,a))}</button><button class="undo" aria-label="기록 취소" onclick="undoToday('${m.id}')">${svg('x')}</button></div>`
+                 :`<button class="btn-take" onclick="openDoseModal('${m.id}','${today}')">투여함</button>`}
+        </div>`;
+    }).join('')||'<div class="empty">오른쪽 위 + 버튼으로 약을 추가해보세요</div>';
+    $('todayCount').textContent=taken?`${taken}개 기록됨`:'아직 기록 없음';
+    const al=getDayAlcohol(today);
+    $('todayBeer').textContent=al.beer||0;$('todaySoju').textContent=al.soju||0;
+    $('medSummaryList').innerHTML=meds.map(m=>`<div class="row tap" onclick="openEditMed('${m.id}')">${icoHTML(m)}
+        <div class="ri"><div class="rn">${esc(m.name)}</div><div class="rd">${m.dosage?esc(m.dosage)+' · ':''}전체 ${esc(formatAmount(getMedTotalAmount(m.id),unitOf(m)))}</div></div>
+        <span class="chev">${svg('chevR')}</span></div>`).join('')||'<div class="empty">등록된 약이 없어요</div>';
+}
+function undoToday(id){removeMedRec(id,todayStr());renderToday();showToast('기록 취소');}
+function changeAlcohol(type,delta){
+    const a=getAlcohol(),t=todayStr(),cur=a[t]||{beer:0,soju:0};
+    cur[type]=Math.max(0,(cur[type]||0)+delta);
+    if(!cur.beer&&!cur.soju)delete a[t];else a[t]=cur;
+    saveAlcohol(a);renderToday();
+    if(delta>0)showToast(type==='beer'?'🍺 맥주 +1잔':'🥃 소주 +1잔');
+}
+
+// ===== SHEET =====
+function openSheet(html){$('modalContent').innerHTML='<div class="grab"></div>'+html;$('modal').classList.add('on');}
+function closeModal(){$('modal').classList.remove('on');}
+function showToast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),2000);}
+
+// ===== ADD / EDIT MED =====
+function unitOptions(cur){
+    const opts=UNITS.map(([u,d])=>`<option value="${u}" ${u===cur?'selected':''}>${u} (${d})</option>`);
+    if(cur&&!UNITS.some(([u])=>u===cur))opts.push(`<option value="${esc(cur)}" selected>${esc(cur)}</option>`);
+    return opts.join('');
+}
+function medForm(m){return`
+    <div class="fg"><label class="fl">약 이름</label><input class="fi" id="medNameInput" value="${esc(m?.name||'')}" placeholder="약 이름 입력" autocomplete="off"></div>
+    <div class="fg"><label class="fl">복용량</label><input class="fi" id="medDoseInput" value="${esc(m?.dosage||'')}" placeholder="예: 10mg, 500mg, 1정" autocomplete="off"></div>
+    <div class="fg"><label class="fl">복용 단위</label><select class="fi" id="medUnitInput">${unitOptions(m?unitOf(m):'알')}</select></div>
+    <div class="fg"><label class="fl">색상</label><div class="colors" id="colorPicker"></div></div>`;}
+let selectedColor=MED_COLORS[0];
+function renderColorPicker(cur){
+    selectedColor=cur;const p=$('colorPicker');p.innerHTML='';
+    (MED_COLORS.includes(cur)?MED_COLORS:[cur,...MED_COLORS]).forEach(c=>{
+        const d=document.createElement('div');d.className='co'+(c===cur?' sel':'');d.style.background=c;
+        d.onclick=()=>{selectedColor=c;p.querySelectorAll('.co').forEach(o=>o.classList.remove('sel'));d.classList.add('sel');};
+        p.appendChild(d);
     });
+}
+function openAddMed(){
+    openSheet(`<h3>약 추가</h3>${medForm()}<button class="mb pri" onclick="saveNewMed()">추가</button><button class="mb can" onclick="closeModal()">취소</button>`);
+    renderColorPicker(MED_COLORS[getMeds().length%MED_COLORS.length]);
+    setTimeout(()=>$('medNameInput')?.focus(),300);
+}
+function openEditMed(id){
+    const m=getMeds().find(x=>x.id===id);if(!m)return;
+    openSheet(`<h3>약 편집</h3>${medForm(m)}
+        <div class="info">전체 복용 기록 <strong>${esc(formatMedDose(m,getMedTotalAmount(id)))}</strong></div>
+        <button class="mb pri" onclick="saveEditMed('${id}')">저장</button>
+        <button class="mb dan" onclick="deleteMed('${id}')">약 삭제</button>
+        <button class="mb can" onclick="closeModal()">취소</button>`);
+    renderColorPicker(m.color);
+}
+function readMedForm(){return{name:$('medNameInput').value.trim(),dosage:$('medDoseInput').value.trim(),unit:$('medUnitInput').value||'알'};}
+function saveNewMed(){
+    const f=readMedForm();if(!f.name){showToast('약 이름을 입력하세요');return;}
+    const meds=getMeds();meds.push({id:genId(),name:f.name,dosage:f.dosage,color:selectedColor,unit:f.unit});
+    saveMeds(meds);closeModal();renderAll();showToast(`${f.name} 추가됨!`);
+}
+function saveEditMed(id){
+    const f=readMedForm();if(!f.name){showToast('약 이름을 입력하세요');return;}
+    const meds=getMeds(),m=meds.find(x=>x.id===id);
+    if(m){m.name=f.name;m.dosage=f.dosage;m.color=selectedColor;m.unit=f.unit;}
+    saveMeds(meds);closeModal();renderAll();showToast('저장 완료!');
+}
+function deleteMed(id){
+    const meds=getMeds(),m=meds.find(x=>x.id===id);if(!m)return;
+    if(!confirm(`${m.name}을(를) 삭제할까요?\n복용 기록도 함께 삭제돼요.`))return;
+    saveMeds(meds.filter(x=>x.id!==id));
+    const r=getRecs();delete r[id];saveRecs(r);
+    if(calMedFilter===id)calMedFilter='all';
+    if(statsMedFilter===id)statsMedFilter='all';
+    closeModal();renderAll();showToast('삭제 완료');
+}
 
-    // ===== WEEK STRIP =====
-    function renderWeekStrip(){
-        const strip=document.getElementById('weekStrip');strip.innerHTML='';
-        const now=new Date();const labels=['일','월','화','수','목','금','토'];
-        const meds=getMeds();const recs=getRecs();
-        for(let i=-3;i<=3;i++){
-            const d=new Date(now);d.setDate(d.getDate()+i);
-            const ds=dateStr(d);
-            const anyTaken=meds.some(m=>(recs[m.id]||[]).includes(ds));
-            const div=document.createElement('div');
-            div.className='week-day'+(i===0?' today':'');
-            div.innerHTML=`<span class="wd-label">${labels[d.getDay()]}</span><span class="wd-num">${d.getDate()}</span><span class="wd-dot ${anyTaken?'taken':''}"></span>`;
-            strip.appendChild(div);
-        }
-    }
+// ===== DOSE (single med) =====
+function syncDoseInputs(source){
+    const u=$('doseUnitInput'),mg=$('doseMgInput'),pv=$('dosePreview');if(!u||!pv)return;
+    const k=Number(u.dataset.mgPerUnit)||0;
+    if(source==='mg'&&mg&&k)u.value=formatPlainNumber((Number(mg.value)||0)/k)||'';
+    else if(mg&&k)mg.value=formatPlainNumber((Number(u.value)||0)*k);
+    const a=Number(u.value)||0,unit=u.dataset.unit||'알';
+    pv.innerHTML=a>0?`이번 기록 <strong>${formatAmount(a,unit)}${k?` · ${formatAmount(a*k,'mg')}`:''}</strong>`:'복용량을 입력해주세요';
+}
+function setDosePreset(a){const u=$('doseUnitInput');if(!u)return;u.value=a;syncDoseInputs('unit');}
+function openDoseModal(id,date){
+    const m=getMeds().find(x=>x.id===id);if(!m)return;
+    const unit=unitOf(m),k=getMgPerUnit(m),cur=getMedAmount(id,date)||1;
+    openSheet(`<h3>${esc(m.name)} 투여량</h3>
+        <div class="fg"><label class="fl">먹은 양 (${esc(unit)})</label><input class="fi" id="doseUnitInput" type="number" inputmode="decimal" min="0" step="0.01" value="${formatPlainNumber(cur)}" data-unit="${esc(unit)}" data-mg-per-unit="${k}" oninput="syncDoseInputs('unit')" autocomplete="off"></div>
+        ${k?`<div class="fg"><label class="fl">mg로 입력</label><input class="fi" id="doseMgInput" type="number" inputmode="decimal" min="0" step="0.1" value="${formatPlainNumber(cur*k)}" oninput="syncDoseInputs('mg')" autocomplete="off"></div>`:''}
+        <div class="presets">${[0.25,0.5,1,2].map(v=>`<button class="preset" onclick="setDosePreset(${v})">${v}${esc(unit)}</button>`).join('')}</div>
+        <div class="preview" id="dosePreview"></div>
+        <button class="mb pri" onclick="saveDoseFromModal('${id}','${date}')">기록 저장</button>
+        <button class="mb can" onclick="closeModal()">취소</button>`);
+    syncDoseInputs('unit');
+}
+function saveDoseFromModal(id,date){
+    const a=Number($('doseUnitInput')?.value)||0;
+    if(a<=0){showToast('복용량을 입력해주세요');return;}
+    const m=getMeds().find(x=>x.id===id);
+    addMedRec(id,date,a);closeModal();renderAll();
+    showToast(`${m?.name||'약'} ${formatMedDose(m||{},a)} 기록!`);
+}
 
-    // ===== TODAY PAGE =====
-    function renderToday(){
-        const now=new Date();
-        const months=['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월','12월'];
-        document.getElementById('todayDateText').textContent=`${months[now.getMonth()]} ${now.getDate()}일(오늘)`;
-
-        const meds=getMeds();const today=todayStr();
-
-        // Med cards
-        const list=document.getElementById('medCardList');list.innerHTML='';
-        const recList=document.getElementById('recordedList');recList.innerHTML='';
-        let anyRecorded=false;
-
-        meds.forEach(med=>{
-            const taken=isTakenMed(med.id,today);
-
-            // Card
-            const card=document.createElement('div');
-            card.className='med-card';
-            card.style.background=taken?'var(--card-green)':'var(--card-blue)';
-            card.innerHTML=`
-                <div class="med-icon" style="background:${med.color}30">💊</div>
-                <div class="med-info">
-                    <div class="med-name">${med.name}</div>
-                    <div class="med-dose">${med.dosage}</div>
+// ===== DOSE (whole day) =====
+function syncDayDoseInput(i,source){
+    const u=$(`dayDoseUnit_${i}`),mg=$(`dayDoseMg_${i}`),pv=$(`dayDosePreview_${i}`);if(!u||!pv)return;
+    const k=Number(u.dataset.mgPerUnit)||0;
+    if(source==='mg'&&mg&&k){const v=Number(mg.value)||0;u.value=v>0?formatPlainNumber(v/k):'';}
+    else if(mg&&k){const v=Number(u.value)||0;mg.value=v>0?formatPlainNumber(v*k):'';}
+    const a=Number(u.value)||0,unit=u.dataset.unit||'알';
+    pv.innerHTML=a>0?`저장될 기록 <strong>${formatAmount(a,unit)}${k?` · ${formatAmount(a*k,'mg')}`:''}</strong>`:'기록 없음';
+}
+function openDayDoseModal(date){
+    const meds=getMeds();const[y,mo,d]=date.split('-').map(Number);
+    const dow=WD[new Date(y,mo-1,d).getDay()];
+    openSheet(`<h3>${mo}월 ${d}일 (${dow}) 기록</h3>
+        ${meds.map((m,i)=>{
+            const unit=unitOf(m),k=getMgPerUnit(m),a=getMedAmount(m.id,date);
+            return`<div class="dd">
+                <div class="dd-h">${icoHTML(m)}<div><div class="rn">${esc(m.name)}</div><div class="rd">${esc(m.dosage||'')}</div></div></div>
+                <div class="dd-f ${k?'':'one'}">
+                    <div><label>${esc(unit)} 입력</label><input id="dayDoseUnit_${i}" type="number" inputmode="decimal" min="0" step="0.01" value="${a>0?formatPlainNumber(a):''}" placeholder="0" data-unit="${esc(unit)}" data-mg-per-unit="${k}" oninput="syncDayDoseInput(${i},'unit')" autocomplete="off"></div>
+                    ${k?`<div><label>mg 입력</label><input id="dayDoseMg_${i}" type="number" inputmode="decimal" min="0" step="0.1" value="${a>0?formatPlainNumber(a*k):''}" placeholder="0" oninput="syncDayDoseInput(${i},'mg')" autocomplete="off"></div>`:''}
                 </div>
-                <div class="med-actions">
-                    ${taken?`<button class="ma-btn skip" onclick="removeMedRec('${med.id}','${today}');renderToday()">취소</button><button class="ma-btn taken">✓ 완료</button>`
-                    :`<button class="ma-btn take" onclick="addMedRec('${med.id}','${today}');renderToday();showToast('${med.name} 복용 기록!')">투여함</button>`}
-                </div>
-            `;
-            list.appendChild(card);
+                <div class="dd-p" id="dayDosePreview_${i}"></div>
+            </div>`;}).join('')}
+        <button class="mb pri" onclick="saveDayDoseModal('${date}')">저장</button>
+        <button class="mb dan" onclick="clearDayDoseModal('${date}')">이 날 기록 모두 삭제</button>
+        <button class="mb can" onclick="closeModal()">취소</button>`);
+    meds.forEach((_,i)=>syncDayDoseInput(i,'unit'));
+}
+function saveDayDoseModal(date){
+    const meds=getMeds(),r=getRecs();
+    meds.forEach((m,i)=>{
+        const a=Number($(`dayDoseUnit_${i}`)?.value)||0;
+        const map=normalizeRecMap(r[m.id]);
+        if(a>0)map[date]=a;else delete map[date];
+        r[m.id]=sortMap(map);
+    });
+    saveRecs(r);closeModal();renderAll();showToast('기록 수정 완료');
+}
+function clearDayDoseModal(date){
+    const r=getRecs();
+    getMeds().forEach(m=>{const map=normalizeRecMap(r[m.id]);delete map[date];r[m.id]=map;});
+    saveRecs(r);closeModal();renderAll();showToast('이 날 기록 삭제 완료');
+}
 
-            // Recorded
-            if(taken){
-                anyRecorded=true;
-                const rec=document.createElement('div');
-                rec.className='recorded-card';
-                rec.innerHTML=`<div class="recorded-item"><span class="ri-check">✅</span><span>${med.name}</span><span class="ri-dose">${med.dosage}</span></div>`;
-                recList.appendChild(rec);
-            }
-        });
+// ===== FILTER CHIPS =====
+function chipsHTML(sel,fn){
+    return[`<button class="chip${sel==='all'?' on':''}" onclick="${fn}('all')">전체</button>`,
+        ...getMeds().map(m=>`<button class="chip${sel===m.id?' on':''}" onclick="${fn}('${m.id}')"><i style="background:${m.color}"></i>${esc(m.name)}</button>`)].join('');
+}
 
-        document.getElementById('noRecordMsg').style.display=anyRecorded?'none':'block';
-
-        // Alcohol today
-        const alcToday=getDayAlcohol(today);
-        document.getElementById('todayBeer').textContent=alcToday.beer+'잔';
-        document.getElementById('todaySoju').textContent=alcToday.soju+'잔';
-
-        // Summary
-        const sumList=document.getElementById('medSummaryList');sumList.innerHTML='';
-        meds.forEach(med=>{
-            const recs=getMedRecs(med.id);
-            const div=document.createElement('div');
-            div.className='med-manage';
-            div.onclick=()=>openEditMed(med.id);
-            div.innerHTML=`
-                <div class="mm-icon" style="background:${med.color}30">💊</div>
-                <div class="mm-info">
-                    <div class="mm-name">${med.name}</div>
-                    <div class="mm-dose">${med.dosage}</div>
-                    <div class="mm-count" style="color:var(--cyan)">전체 ${recs.length}${med.unit||'알'} 복용</div>
-                </div>
-                <span class="mm-arrow">›</span>
-            `;
-            sumList.appendChild(div);
-        });
-        renderWeekStrip();
+// ===== CALENDAR =====
+let calYear,calMonth,calMedFilter='all';
+function changeCalMonth(d){calMonth+=d;if(calMonth<0){calMonth=11;calYear--;}if(calMonth>11){calMonth=0;calYear++;}renderCalendar();}
+function setCalFilter(id){calMedFilter=id;renderCalendar();}
+function renderCalendar(){
+    const meds=getMeds();
+    if(calMedFilter!=='all'&&!meds.some(m=>m.id===calMedFilter))calMedFilter='all';
+    $('calFilter').innerHTML=chipsHTML(calMedFilter,'setCalFilter');
+    $('calTitle').textContent=`${calYear}년 ${calMonth+1}월`;
+    const fd=new Date(calYear,calMonth,1).getDay(),dim=new Date(calYear,calMonth+1,0).getDate(),today=todayStr();
+    const fm=calMedFilter==='all'?null:meds.find(m=>m.id===calMedFilter);
+    let html='',mc=0;
+    for(let i=0;i<fd;i++)html+='<div class="cd empty"></div>';
+    for(let d=1;d<=dim;d++){
+        const ds=`${calYear}-${pad2(calMonth+1)}-${pad2(d)}`;
+        let cls='cd',style='',dots='';
+        if(fm){if(isTakenMed(fm.id,ds)){cls+=' fill';style=`--c:${fm.color}`;mc++;}}
+        else{const tk=meds.filter(m=>isTakenMed(m.id,ds));if(tk.length){mc++;dots=tk.slice(0,4).map(m=>`<i style="background:${m.color}"></i>`).join('');}}
+        if(ds===today)cls+=' today';
+        html+=`<div class="${cls}" style="${style}" onclick="openDayDoseModal('${ds}')"><span class="num">${d}</span><span class="dots">${dots}</span></div>`;
     }
+    $('calDays').innerHTML=html;
+    const dates=fm?getMedRecs(fm.id):[...new Set(meds.flatMap(m=>getMedRecs(m.id)))];
+    $('calMC').textContent=mc;
+    $('calYC').textContent=dates.filter(x=>x.startsWith(calYear+'-')).length;
+    $('calAC').textContent=dates.length;
+}
 
-    // ===== ADD/EDIT MED =====
-    function openAddMed(){
-        const mc=document.getElementById('modalContent');
-        mc.innerHTML=`
-            <h3>약 추가</h3>
-            <div class="form-group">
-                <label class="form-label">약 이름</label>
-                <input class="form-input" id="medNameInput" placeholder="약 이름 입력" autocomplete="off">
-            </div>
-            <div class="form-group">
-                <label class="form-label">복용량</label>
-                <input class="form-input" id="medDoseInput" placeholder="예: 20mg, 500mg, 1정" autocomplete="off">
-            </div>
-            <div class="form-group">
-                <label class="form-label">복용 단위</label>
-                <select class="form-select" id="medUnitInput">
-                    <option value="알">알 (알약/캡슐)</option>
-                    <option value="회">회 (크림/연고/점안액)</option>
-                    <option value="포">포 (가루약/유산균)</option>
-                    <option value="ml">ml (물약/시럽)</option>
-                    <option value="매">매 (패치)</option>
-                </select>
-            </div>
-            <div class="form-group">
-                <label class="form-label">색상</label>
-                <div class="color-picker" id="colorPicker"></div>
-            </div>
-            <button class="m-btn primary" onclick="saveNewMed()">추가</button>
-            <button class="m-btn cancel" onclick="closeModal()">취소</button>
-        `;
-        renderColorPicker(MED_COLORS[getMeds().length%MED_COLORS.length]);
-        document.getElementById('modal').classList.add('active');
-        setTimeout(()=>document.getElementById('medNameInput').focus(),300);
-    }
+// ===== STATS =====
+let statsYear,statsMedFilter='all';
+function changeStatsYear(d){statsYear+=d;renderStats();}
+function setStatsYear(y){statsYear=y;renderStats();window.scrollTo({top:0,behavior:'smooth'});}
+function setStatsFilter(id){statsMedFilter=id;renderStats();}
+function niceMax(v){if(v<=0)return 1;const p=Math.pow(10,Math.floor(Math.log10(v))),n=v/p;return(n<=1?1:n<=2?2:n<=2.5?2.5:n<=5?5:10)*p;}
+function drawChart(el,values,{unit='',stacks=null,highlight=-1}={}){
+    const max=niceMax(Math.max(...values,0));
+    el.classList.toggle('has-now',highlight>=0);
+    let h=[1,.5,0].map(f=>`<div class="gl" style="bottom:${f*100}%"><span>${fmtNum(max*f)}</span></div>`).join('');
+    h+='<div class="bars">'+values.map((v,i)=>{
+        const ht=v>0?Math.max(v/max*100,2):0;
+        const body=stacks
+            ?(v>0?`<div class="stack" style="height:${ht}%;animation-delay:${i*25}ms">${stacks[i].filter(p=>p.v>0).map(p=>`<i style="flex:${p.v};background:${p.c}"></i>`).join('')}</div>`:'')
+            :`<div class="bar${i===highlight?' now':''}" style="height:${ht}%;animation-delay:${i*25}ms"></div>`;
+        return`<div class="bc" data-i="${i}">${body}</div>`;
+    }).join('')+'</div>';
+    el.innerHTML=h;
+    el.querySelectorAll('.bc').forEach(bc=>bc.onclick=()=>{
+        el.querySelectorAll('.callout').forEach(c=>c.remove());
+        el.querySelectorAll('.bc.sel').forEach(c=>c.classList.remove('sel'));
+        const i=+bc.dataset.i,v=values[i];if(!(v>0))return;
+        bc.classList.add('sel');
+        const c=document.createElement('div');
+        c.className='callout'+(i<2?' l':i>9?' r':'');
+        c.textContent=stacks?`${i+1}월 · ${stacks[i].filter(p=>p.v>0).map(p=>`${p.label} ${fmtNum(p.v)}잔`).join(' / ')}`:`${i+1}월 · ${formatAmount(v,unit)}`;
+        c.style.bottom=`calc(${v/max*100}% + 8px)`;
+        bc.appendChild(c);
+        clearTimeout(el._t);el._t=setTimeout(()=>{c.remove();bc.classList.remove('sel');},2500);
+    });
+}
+function renderStats(){
+    const meds=getMeds(),now=new Date(),thisYear=now.getFullYear();
+    if(statsMedFilter!=='all'&&!meds.some(m=>m.id===statsMedFilter))statsMedFilter='all';
+    $('statsFilter').innerHTML=chipsHTML(statsMedFilter,'setStatsFilter');
+    $('statsYear').textContent=statsYear;
+    const act=meds.find(m=>m.id===statsMedFilter),pool=act?[act]:meds;
+    const records=pool.flatMap(m=>getMedRecEntries(m.id).map(([date,amount])=>({date,amount})));
+    const unit=act?unitOf(act):getAggregateUnit(meds);
 
-    function openEditMed(medId){
-        const med=getMeds().find(m=>m.id===medId);if(!med)return;
-        const recs=getMedRecs(medId);
-        const mc=document.getElementById('modalContent');
-        mc.innerHTML=`
-            <h3>약 편집</h3>
-            <div class="form-group">
-                <label class="form-label">약 이름</label>
-                <input class="form-input" id="medNameInput" value="${med.name}" autocomplete="off">
-            </div>
-            <div class="form-group">
-                <label class="form-label">복용량</label>
-                <input class="form-input" id="medDoseInput" value="${med.dosage}" autocomplete="off">
-            </div>
-            <div class="form-group">
-                <label class="form-label">복용 단위</label>
-                <select class="form-select" id="medUnitInput">
-                    <option value="알" ${(med.unit||'알')==='알'?'selected':''}>알 (알약/캡슐)</option>
-                    <option value="회" ${med.unit==='회'?'selected':''}>회 (크림/연고/점안액)</option>
-                    <option value="포" ${med.unit==='포'?'selected':''}>포 (가루약/유산균)</option>
-                    <option value="ml" ${med.unit==='ml'?'selected':''}>ml (물약/시럽)</option>
-                    <option value="매" ${med.unit==='매'?'selected':''}>매 (패치)</option>
-                </select>
-            </div>
-            <div class="form-group">
-                <label class="form-label">색상</label>
-                <div class="color-picker" id="colorPicker"></div>
-            </div>
-            <div style="background:var(--gray6);border-radius:12px;padding:14px 16px;margin-bottom:16px;text-align:center;font-size:15px;color:var(--text3)">
-                전체 복용 기록: <strong style="color:var(--cyan)">${recs.length}${med.unit||'알'}</strong>
-            </div>
-            <button class="m-btn primary" onclick="saveEditMed('${medId}')">저장</button>
-            <button class="m-btn danger" onclick="deleteMed('${medId}')">약 삭제</button>
-            <button class="m-btn cancel" onclick="closeModal()">취소</button>
-        `;
-        renderColorPicker(med.color);
-        document.getElementById('modal').classList.add('active');
+    // 이소티논 누적 목표
+    const showGoal=act&&isIsoMed(act);
+    $('isoGoalCard').style.display=showGoal?'':'none';
+    if(showGoal){
+        const k=getMgPerUnit(act)||10,mg=getMedTotalAmount(act.id)*k,std=ISO_WEIGHT_KG*ISO_TARGET_MG_PER_KG;
+        $('gcCurrent').innerHTML=`${fmtNum(mg)}<small>mg</small>`;
+        $('gcPerKg').textContent=`체중당 ${(mg/ISO_WEIGHT_KG).toFixed(1)}mg/kg · 표준 ${ISO_WEIGHT_KG}kg × ${ISO_TARGET_MG_PER_KG}mg/kg = ${fmtNum(std)}mg`;
+        $('gcRows').innerHTML=ISO_GOAL_RATIOS.map(r=>{
+            const t=std*r,p=Math.min(100,mg/t*100),ok=mg>=t;
+            return`<div class="g-row"><div class="g-rh"><b>표준의 ${Math.round(r*100)}%${ok?'<em>달성 ✓</em>':''}</b><span>${fmtNum(t)}mg · ${fmtNum(ISO_TARGET_MG_PER_KG*r)}mg/kg · ${p.toFixed(1)}%</span></div><div class="track"><div class="fill${ok?' ok':''}" data-w="${p}"></div></div></div>`;
+        }).join('');
+        setTimeout(()=>$('gcRows').querySelectorAll('.fill').forEach(f=>f.style.width=f.dataset.w+'%'),40);
     }
 
-    let selectedColor='#5AC8FA';
-    function renderColorPicker(current){
-        selectedColor=current;
-        const picker=document.getElementById('colorPicker');picker.innerHTML='';
-        MED_COLORS.forEach(c=>{
-            const div=document.createElement('div');
-            div.className='color-opt'+(c===current?' selected':'');
-            div.style.cssText=`cursor:pointer`;
-            div.innerHTML=`<div style="width:30px;height:30px;border-radius:50%;background:${c};margin:0 auto"></div>`;
-            div.onclick=()=>{selectedColor=c;document.querySelectorAll('.color-opt').forEach(o=>o.classList.remove('selected'));div.classList.add('selected');};
-            picker.appendChild(div);
-        });
+    // 월별
+    const mc=Array(12).fill(0);
+    records.forEach(({date,amount})=>{const[y,m]=date.split('-').map(Number);if(y===statsYear)mc[m-1]+=amount;});
+    const total=mc.reduce((a,b)=>a+b,0);
+    $('statsTotal').textContent=formatAmount(total,unit);
+    let cmp='';
+    if(statsYear===thisYear){
+        const md=todayStr().slice(5),ly=(statsYear-1)+'-';
+        const prev=records.reduce((s,{date,amount})=>s+(date.startsWith(ly)&&date.slice(5)<=md?amount:0),0);
+        if(prev>0){const diff=total-prev;cmp=`작년 같은 기간 ${formatAmount(prev,unit)} · `+(diff===0?'똑같아요':`${formatAmount(Math.abs(diff),unit)} ${diff>0?'더 많아요':'더 적어요'}`);}
     }
+    $('statsCmp').textContent=cmp;
+    drawChart($('barChart'),mc,{unit,highlight:statsYear===thisYear&&mc[now.getMonth()]>0?now.getMonth():-1});
 
-    function saveNewMed(){
-        const name=document.getElementById('medNameInput').value.trim();
-        const dose=document.getElementById('medDoseInput').value.trim();
-        const unit=document.getElementById('medUnitInput').value;
-        if(!name){showToast('약 이름을 입력하세요');return;}
-        const meds=getMeds();
-        meds.push({id:genId(),name,dosage:dose||'',color:selectedColor,unit:unit||'알'});
-        saveMeds(meds);closeModal();renderToday();showToast(`${name} 추가됨!`);
-    }
+    // 연도별
+    const yc={};records.forEach(({date,amount})=>{const y=date.slice(0,4);yc[y]=(yc[y]||0)+amount;});
+    const ys=Object.keys(yc).sort().reverse(),ymax=Math.max(...Object.values(yc),1);
+    $('yearList').innerHTML=ys.map(y=>`<div class="yrow${+y===statsYear?' cur':''}" onclick="setStatsYear(${+y})"><span class="y">${y}</span><div class="ybar"><i style="width:${yc[y]/ymax*100}%"></i></div><span class="v">${formatAmount(yc[y],unit)}</span></div>`).join('')||'<div class="empty">아직 기록이 없어요</div>';
 
-    function saveEditMed(id){
-        const name=document.getElementById('medNameInput').value.trim();
-        const dose=document.getElementById('medDoseInput').value.trim();
-        const unit=document.getElementById('medUnitInput').value;
-        if(!name){showToast('약 이름을 입력하세요');return;}
-        const meds=getMeds();
-        const med=meds.find(m=>m.id===id);
-        if(med){med.name=name;med.dosage=dose;med.color=selectedColor;med.unit=unit||'알';}
-        saveMeds(meds);closeModal();renderToday();showToast('저장 완료!');
-    }
+    // 간격
+    const uniq=[...new Set(records.map(r=>r.date))].sort();
+    if(uniq.length>=2){
+        let tot=0,mn=Infinity,mx=0;
+        for(let i=1;i<uniq.length;i++){const g=daysBetween(uniq[i-1],uniq[i]);tot+=g;if(g<mn)mn=g;if(g>mx)mx=g;}
+        $('avgInterval').textContent=(tot/(uniq.length-1)).toFixed(1)+'일';
+        $('intervalSub').textContent=`가장 짧을 때 ${mn}일 · 가장 길 때 ${mx}일`;
+    }else{$('avgInterval').textContent='-';$('intervalSub').textContent='기록이 2개 이상 있어야 계산돼요';}
 
-    function deleteMed(id){
-        const meds=getMeds();
-        const med=meds.find(m=>m.id===id);
-        if(!confirm(`${med.name}을(를) 삭제하시겠어요?\n복용 기록도 함께 삭제됩니다.`))return;
-        saveMeds(meds.filter(m=>m.id!==id));
-        const r=getRecs();delete r[id];saveRecs(r);
-        closeModal();renderToday();showToast('삭제 완료');
-    }
+    // 약별 합계
+    $('medTotalList').innerHTML=meds.map(m=>`<div class="row">${icoHTML(m)}<div class="ri"><div class="rn">${esc(m.name)}</div></div><span class="tv">${esc(formatMedDose(m,getMedTotalAmount(m.id)))}</span></div>`).join('')||'<div class="empty">등록된 약이 없어요</div>';
 
-    // ===== CALENDAR =====
-    let calYear,calMonth,calMedFilter='all';
-    function initCalendar(){const n=new Date();calYear=n.getFullYear();calMonth=n.getMonth();}
-    function changeCalMonth(d){calMonth+=d;if(calMonth<0){calMonth=11;calYear--;}if(calMonth>11){calMonth=0;calYear++;}renderCalendar();}
+    // 음주
+    const allAlc=getAlcohol(),mB=Array(12).fill(0),mS=Array(12).fill(0);let yB=0,yS=0,yD=0;
+    Object.keys(allAlc).forEach(date=>{
+        const[y,mo]=date.split('-').map(Number);if(y!==statsYear)return;
+        const b=allAlc[date].beer||0,s=allAlc[date].soju||0;
+        yB+=b;yS+=s;mB[mo-1]+=b;mS[mo-1]+=s;if(b+s>0)yD++;
+    });
+    $('alcStatYear').textContent=statsYear+'년';
+    $('alcStatBeer').textContent=yB+'잔';$('alcStatSoju').textContent=yS+'잔';$('alcStatDays').textContent=yD+'일';
+    $('alcTotalCount').textContent=(yB+yS)+'잔';
+    drawChart($('alcBarChart'),mB.map((b,i)=>b+mS[i]),{stacks:mS.map((s,i)=>[{v:s,c:SOJU_C,label:'소주'},{v:mB[i],c:BEER_C,label:'맥주'}])});
+}
 
-    function renderCalendar(){
-        // Filter
-        const filter=document.getElementById('calFilter');filter.innerHTML='';
-        const meds=getMeds();
-        const allBtn=document.createElement('button');
-        allBtn.className='cf-btn'+(calMedFilter==='all'?' active':'');
-        allBtn.textContent='전체';
-        allBtn.onclick=()=>{calMedFilter='all';renderCalendar();};
-        filter.appendChild(allBtn);
-        meds.forEach(m=>{
-            const btn=document.createElement('button');
-            btn.className='cf-btn'+(calMedFilter===m.id?' active':'');
-            btn.textContent=m.name;
-            btn.onclick=()=>{calMedFilter=m.id;renderCalendar();};
-            filter.appendChild(btn);
-        });
+// ===== SETTINGS =====
+function importOldData(){
+    const data=parseOldRecords();if(!data.length){showToast('데이터 없음');return;}
+    const r=getRecs(),m=normalizeRecMap(r.iso);let a=0;
+    data.forEach(d=>{if(!m[d]){m[d]=1;a++;}});
+    r.iso=sortMap(m);saveRecs(r);renderAll();
+    showToast(a?`${a}개 불러옴!`:'이미 모두 들어있어요');
+}
+function parseOldRecords(){
+    const dates=[];
+    const add=(y,list)=>list.forEach(d=>{const[m,day]=d.split('-');dates.push(`${y}-${m.padStart(2,'0')}-${day.padStart(2,'0')}`);});
+    add(2020,['1-1','3-1','5-1','7-1','9-1']);
+    add(2021,['1-25','1-30','2-2','2-11','2-17','2-25','3-6','3-15','3-19','3-20','3-29','4-6','4-24','4-28','5-1','5-19','5-30','6-6','6-8','7-21','7-23','7-25','7-30','8-5','8-9','8-15','8-21','8-27','9-2','9-9','9-26','9-29','10-7','10-23','11-15','11-18','11-25','12-1','12-3','12-15','12-20']);
+    add(2022,['1-2','1-8','1-13','1-19','1-26','2-8','2-14','2-21','2-28','3-4','3-9','3-15','3-17','3-22','3-26','3-31','4-4','4-14','4-16','4-21','4-23','4-26','4-29','5-3','5-8','5-15','5-17','5-22','5-28','6-5','6-11','6-13','6-19','6-24','6-29','7-2','7-9','7-10','7-17','7-22','7-27','8-1','8-8','8-9','8-14','8-20','8-24','9-2','9-11','9-30','10-3','10-11','10-13','10-23']);
+    add(2023,['3-7','3-10','3-15','3-22','3-24','3-29','4-3','4-6','4-8','4-10','4-14','4-18','4-22','4-27','4-30','5-4','5-8','5-12','5-14','5-18','5-20','5-24','5-31','6-2','6-5','6-12','6-16','6-25','6-28','7-2','7-9','7-12','7-14','7-20','7-22','7-24','7-31','8-5','8-7','8-9','8-14','8-17','8-26','8-30','9-2','9-5','9-10','9-14','9-19','9-23','10-2','11-14','11-19','11-25','11-30','12-14','12-27']);
+    add(2024,['1-12','1-15','1-17','1-26','2-1','2-5','2-9','2-11','2-13','2-18','2-24','3-1','3-5','3-9','3-12','3-15','3-24','3-28','4-2','4-6','4-9','4-12','4-18','4-30','5-3','5-12','5-15','5-21','5-27','6-1','6-7','6-12','6-21','6-23','7-5','7-11','7-16','7-24','7-31','8-8','8-13','8-20','8-24','8-27','9-1','9-6','9-8','9-10','9-16','9-21','9-24','10-4','10-7','10-10','10-11','10-19','10-22','10-28','11-1','11-4','11-10']);
+    add(2025,['3-16','3-22','3-25','3-29','4-2','4-4','4-6','4-19','4-28','5-3','5-8','5-13','5-19','5-27','5-31','6-5','6-8','6-13','6-16','6-20','6-22','6-23','6-25','6-28','7-1','7-4','7-6','7-8','7-10','7-14','7-15','7-18','7-20','7-22','7-24','7-27','7-30','8-2','8-6','8-10','8-15','8-22','8-25','8-27','8-28','9-1','9-5','9-12','9-16','9-20','9-25','10-1','10-7','11-12','11-15','11-21','11-26','12-3','12-8','12-23']);
+    add(2026,['1-6','1-14','1-28','2-3','2-6','2-11','2-26','3-4','3-6','3-11','3-13','3-18','3-20']);
+    return dates;
+}
+function exportData(){
+    const data={meds:getMeds(),records:getRecs(),alcohol:getAlcohol(),exportDate:new Date().toISOString()};
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
+    a.download=`med_backup_${todayStr()}.json`;a.click();showToast('백업 완료!');
+}
+function importBackup(){
+    const input=$('fileInput');
+    input.onchange=e=>{
+        const file=e.target.files[0];if(!file)return;
+        const reader=new FileReader();
+        reader.onload=ev=>{
+            try{
+                const data=JSON.parse(ev.target.result);
+                if(data.meds)saveMeds(data.meds);
+                if(data.records)saveRecs(data.records);
+                if(data.alcohol)saveAlcohol(data.alcohol);
+                renderAll();showToast('복원 완료!');
+            }catch(err){showToast('파일 오류');}
+        };
+        reader.readAsText(file);input.value='';
+    };
+    input.click();
+}
+function confirmReset(){
+    openSheet(`<h3>데이터 초기화</h3><p class="msg">모든 약, 복용 기록, 음주 기록이 삭제돼요.<br>먼저 백업해두는 걸 추천해요.</p>
+        <button class="mb dan" onclick="doReset()">전체 삭제</button>
+        <button class="mb can" onclick="closeModal()">취소</button>`);
+}
+function doReset(){
+    [MEDS_KEY,RECS_KEY,ALC_KEY,'isotinon_initialized','isotinon_migrated_v2'].forEach(k=>localStorage.removeItem(k));
+    recCache=null;mapCache={};
+    closeModal();renderAll();showToast('초기화 완료');
+}
 
-        const months=['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월','12월'];
-        document.getElementById('calTitle').textContent=`${calYear}년 ${months[calMonth]}`;
-        const grid=document.getElementById('calDays');grid.innerHTML='';
-        const fd=new Date(calYear,calMonth,1).getDay();
-        const dim=new Date(calYear,calMonth+1,0).getDate();
-        const today=todayStr();
-
-        function isDayTaken(ds){
-            if(calMedFilter==='all') return meds.some(m=>getMedRecs(m.id).includes(ds));
-            return getMedRecs(calMedFilter).includes(ds);
-        }
-        function getFilteredRecs(){
-            if(calMedFilter==='all') return meds.flatMap(m=>getMedRecs(m.id));
-            return getMedRecs(calMedFilter);
-        }
-
-        let mc=0;
-        for(let i=0;i<fd;i++){const e=document.createElement('div');e.className='cal-d empty';grid.appendChild(e);}
-        for(let d=1;d<=dim;d++){
-            const e=document.createElement('div');
-            const ds=`${calYear}-${String(calMonth+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
-            e.className='cal-d';e.textContent=d;
-            if(isDayTaken(ds)){e.classList.add('taken');mc++;}
-            if(ds===today)e.classList.add('today');
-            e.addEventListener('click',()=>{
-                if(calMedFilter!=='all'){
-                    if(isTakenMed(calMedFilter,ds)){removeMedRec(calMedFilter,ds);showToast('기록 취소');}
-                    else{addMedRec(calMedFilter,ds);showToast('기록 추가!');}
-                } else if(meds.length===1){
-                    if(isTakenMed(meds[0].id,ds)){removeMedRec(meds[0].id,ds);showToast('기록 취소');}
-                    else{addMedRec(meds[0].id,ds);showToast('기록 추가!');}
-                } else {
-                    showToast('약을 선택해주세요');return;
-                }
-                renderCalendar();renderToday();
-            });
-            grid.appendChild(e);
-        }
-
-        const allR=getFilteredRecs();
-        document.getElementById('calMC').textContent=mc;
-        const yr=[...new Set(allR)].filter(r=>r.startsWith(`${calYear}`));
-        document.getElementById('calYC').textContent=yr.length;
-        document.getElementById('calAC').textContent=[...new Set(allR)].length;
-    }
-
-    // ===== STATS =====
-    let statsYear,statsMedFilter='all';
-    function initStats(){statsYear=new Date().getFullYear();}
-    function changeStatsYear(d){statsYear+=d;renderStats();}
-
-    function renderStats(){
-        // Filter
-        const filter=document.getElementById('statsFilter');filter.innerHTML='';
-        const meds=getMeds();
-        const allBtn=document.createElement('button');
-        allBtn.className='cf-btn'+(statsMedFilter==='all'?' active':'');
-        allBtn.textContent='전체';
-        allBtn.onclick=()=>{statsMedFilter='all';renderStats();};
-        filter.appendChild(allBtn);
-        meds.forEach(m=>{
-            const btn=document.createElement('button');
-            btn.className='cf-btn'+(statsMedFilter===m.id?' active':'');
-            btn.textContent=m.name;
-            btn.onclick=()=>{statsMedFilter=m.id;renderStats();};
-            filter.appendChild(btn);
-        });
-
-        document.getElementById('statsYear').textContent=statsYear+'년';
-        const records=statsMedFilter==='all'?meds.flatMap(m=>getMedRecs(m.id)):getMedRecs(statsMedFilter);
-        const sorted=[...records].sort();
-        const mc=Array(12).fill(0);
-        records.forEach(r=>{const[y,m]=r.split('-').map(Number);if(y===statsYear)mc[m-1]++;});
-        const total=mc.reduce((a,b)=>a+b,0);
-        const statsUnit=statsMedFilter==='all'?(meds.length===1?(meds[0].unit||'알'):'회'):(meds.find(m=>m.id===statsMedFilter)?.unit||'알');
-        document.getElementById('statsTotal').textContent=total+statsUnit;
-        const max=Math.max(...mc,1);
-        const yAxis=document.getElementById('yAxis');
-        yAxis.innerHTML=`<span>${max}</span><span>${Math.round(max/2)}</span><span>0</span>`;
-        const chart=document.getElementById('barChart');chart.innerHTML='';
-
-        // 이소티논 누적 복용량 목표 계산 (체중 55kg)
-        const activeMed=meds.find(m=>m.id===statsMedFilter);
-        const shouldShowIsoGoal=activeMed&&isIsoMed(activeMed);
-        const isoGoalCard=document.getElementById('isoGoalCard');
-        if(isoGoalCard)isoGoalCard.style.display=shouldShowIsoGoal?'block':'none';
-        const totalMg=shouldShowIsoGoal?getMedRecs(activeMed.id).length*getMgPerUnit(activeMed):0;
-        document.getElementById('gcCurrent').textContent=totalMg+'mg';
-        const isoTargetMg=ISO_WEIGHT_KG*ISO_TARGET_MG_PER_KG;
-        ISO_GOAL_RATIOS.forEach((ratio,idx)=>{
-            const target=isoTargetMg*ratio;
-            const vid=`gcVals${idx+1}`,bid=`gcBar${idx+1}`;
-            const p=Math.min(100,totalMg/target*100);
-            document.getElementById(vid).textContent=`${totalMg}mg / ${target}mg · ${p.toFixed(1)}%`;
-            document.getElementById(bid).style.width=p+'%';
-        });
-        mc.forEach((c,i)=>{
-            const item=document.createElement('div');item.className='bar-item';
-            const bar=document.createElement('div');bar.className='bar-fill';
-            bar.style.height=c>0?(c/max*100)+'%':'0';
-            const lbl=document.createElement('span');lbl.className='bar-lbl';lbl.textContent=(i+1);
-            item.onclick=()=>{
-                document.querySelectorAll('.bar-callout').forEach(el=>el.remove());
-                if(c>0){
-                    const callout=document.createElement('div');
-                    callout.className='bar-callout';
-                    callout.textContent=`${i+1}월 · ${c}${statsUnit}`;
-                    callout.style.bottom=`calc(${c/max*100}% + 8px)`;
-                    item.appendChild(callout);
-                    setTimeout(()=>callout.remove(),2000);
-                }
-            };
-            item.appendChild(bar);item.appendChild(lbl);chart.appendChild(item);
-        });
-
-        // Alcohol stats (for selected year)
-        const allAlc=getAlcohol();
-        let yBeer=0,ySoju=0,yDays=0;
-        const monthBeer=Array(12).fill(0);
-        const monthSoju=Array(12).fill(0);
-        Object.keys(allAlc).forEach(date=>{
-            const [y,mo]=date.split('-').map(Number);
-            if(y===statsYear){
-                const b=allAlc[date].beer||0,s=allAlc[date].soju||0;
-                yBeer+=b;ySoju+=s;
-                monthBeer[mo-1]+=b;monthSoju[mo-1]+=s;
-                if(b+s>0)yDays++;
-            }
-        });
-        document.getElementById('alcStatYear').textContent=statsYear+'년';
-        document.getElementById('alcStatBeer').textContent=yBeer+'잔';
-        document.getElementById('alcStatSoju').textContent=ySoju+'잔';
-        document.getElementById('alcStatDays').textContent=yDays+'일';
-        document.getElementById('alcTotalCount').textContent=(yBeer+ySoju)+'잔';
-
-        // Alcohol bar chart
-        const monthTotal=monthBeer.map((b,i)=>b+monthSoju[i]);
-        const alcMax=Math.max(...monthTotal,1);
-        document.getElementById('alcYAxis').innerHTML=`<span>${alcMax}</span><span>${Math.round(alcMax/2)}</span><span>0</span>`;
-        const alcChart=document.getElementById('alcBarChart');alcChart.innerHTML='';
-        monthTotal.forEach((tot,i)=>{
-            const item=document.createElement('div');item.className='bar-item';
-            if(tot>0){
-                const stack=document.createElement('div');
-                stack.className='bar-stack-wrap';
-                stack.style.height=(tot/alcMax*100)+'%';
-                if(monthSoju[i]>0){
-                    const sj=document.createElement('div');
-                    sj.className='bar-soju';
-                    sj.style.height=(monthSoju[i]/tot*100)+'%';
-                    stack.appendChild(sj);
-                }
-                if(monthBeer[i]>0){
-                    const br=document.createElement('div');
-                    br.className='bar-beer';
-                    br.style.height=(monthBeer[i]/tot*100)+'%';
-                    stack.appendChild(br);
-                }
-                item.appendChild(stack);
-            }
-            const lbl=document.createElement('span');lbl.className='bar-lbl';lbl.textContent=(i+1);
-            item.appendChild(lbl);
-            alcChart.appendChild(item);
-        });
-
-        const yc={};
-        records.forEach(r=>{const y=r.split('-')[0];yc[y]=(yc[y]||0)+1;});
-        const yl=document.getElementById('yearList');yl.innerHTML='';
-        Object.keys(yc).sort().reverse().forEach(y=>{
-            const item=document.createElement('div');item.className='yl-item';
-            item.innerHTML=`<span>${y}년</span><span class="yl-val">${yc[y]}${statsUnit}</span>`;
-            yl.appendChild(item);
-        });
-
-        const unique=[...new Set(sorted)].sort();
-        if(unique.length>=2){
-            let tot=0,mn=Infinity,mx=0;
-            for(let i=1;i<unique.length;i++){
-                const gap=Math.round((new Date(unique[i])-new Date(unique[i-1]))/86400000);
-                tot+=gap;if(gap<mn)mn=gap;if(gap>mx)mx=gap;
-            }
-            document.getElementById('avgInterval').textContent=(tot/(unique.length-1)).toFixed(1)+'일';
-            document.getElementById('intervalSub').textContent=`최소 ${mn}일 · 최대 ${mx}일`;
-        } else {
-            document.getElementById('avgInterval').textContent='-';
-            document.getElementById('intervalSub').textContent='';
-        }
-    }
-
-    // ===== SETTINGS =====
-    function importOldData(){
-        const data=parseOldRecords();if(!data.length){showToast('데이터 없음');return;}
-        const r=getRecs();if(!r['iso'])r['iso']=[];
-        let a=0;data.forEach(d=>{if(!r['iso'].includes(d)){r['iso'].push(d);a++;}});
-        r['iso'].sort();saveRecs(r);renderToday();showToast(`${a}개 불러옴!`);
-    }
-    function parseOldRecords(){
-        const dates=[];
-        const add=(y,list)=>list.forEach(d=>{const[m,day]=d.split('-');dates.push(`${y}-${m.padStart(2,'0')}-${day.padStart(2,'0')}`);});
-        add(2020,['1-1','3-1','5-1','7-1','9-1']);
-        add(2021,['1-25','1-30','2-2','2-11','2-17','2-25','3-6','3-15','3-19','3-20','3-29','4-6','4-24','4-28','5-1','5-19','5-30','6-6','6-8','7-21','7-23','7-25','7-30','8-5','8-9','8-15','8-21','8-27','9-2','9-9','9-26','9-29','10-7','10-23','11-15','11-18','11-25','12-1','12-3','12-15','12-20']);
-        add(2022,['1-2','1-8','1-13','1-19','1-26','2-8','2-14','2-21','2-28','3-4','3-9','3-15','3-17','3-22','3-26','3-31','4-4','4-14','4-16','4-21','4-23','4-26','4-29','5-3','5-8','5-15','5-17','5-22','5-28','6-5','6-11','6-13','6-19','6-24','6-29','7-2','7-9','7-10','7-17','7-22','7-27','8-1','8-8','8-9','8-14','8-20','8-24','9-2','9-11','9-30','10-3','10-11','10-13','10-23']);
-        add(2023,['3-7','3-10','3-15','3-22','3-24','3-29','4-3','4-6','4-8','4-10','4-14','4-18','4-22','4-27','4-30','5-4','5-8','5-12','5-14','5-18','5-20','5-24','5-31','6-2','6-5','6-12','6-16','6-25','6-28','7-2','7-9','7-12','7-14','7-20','7-22','7-24','7-31','8-5','8-7','8-9','8-14','8-17','8-26','8-30','9-2','9-5','9-10','9-14','9-19','9-23','10-2','11-14','11-19','11-25','11-30','12-14','12-27']);
-        add(2024,['1-12','1-15','1-17','1-26','2-1','2-5','2-9','2-11','2-13','2-18','2-24','3-1','3-5','3-9','3-12','3-15','3-24','3-28','4-2','4-6','4-9','4-12','4-18','4-30','5-3','5-12','5-15','5-21','5-27','6-1','6-7','6-12','6-21','6-23','7-5','7-11','7-16','7-24','7-31','8-8','8-13','8-20','8-24','8-27','9-1','9-6','9-8','9-10','9-16','9-21','9-24','10-4','10-7','10-10','10-11','10-19','10-22','10-28','11-1','11-4','11-10']);
-        add(2025,['3-16','3-22','3-25','3-29','4-2','4-4','4-6','4-19','4-28','5-3','5-8','5-13','5-19','5-27','5-31','6-5','6-8','6-13','6-16','6-20','6-22','6-23','6-25','6-28','7-1','7-4','7-6','7-8','7-10','7-14','7-15','7-18','7-20','7-22','7-24','7-27','7-30','8-2','8-6','8-10','8-15','8-22','8-25','8-27','8-28','9-1','9-5','9-12','9-16','9-20','9-25','10-1','10-7','11-12','11-15','11-21','11-26','12-3','12-8','12-23']);
-        add(2026,['1-6','1-14','1-28','2-3','2-6','2-11','2-26','3-4','3-6','3-11','3-13','3-18','3-20']);
-        return dates;
-    }
-    function exportData(){
-        const data={meds:getMeds(),records:getRecs(),exportDate:new Date().toISOString()};
-        const a=document.createElement('a');
-        a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
-        a.download=`med_backup_${todayStr()}.json`;a.click();showToast('백업 완료!');
-    }
-    function importBackup(){
-        const input=document.getElementById('fileInput');
-        input.onchange=e=>{
-            const file=e.target.files[0];if(!file)return;
-            const reader=new FileReader();
-            reader.onload=ev=>{
-                try{
-                    const data=JSON.parse(ev.target.result);
-                    if(data.meds)saveMeds(data.meds);
-                    if(data.records)saveRecs(data.records);
-                    renderToday();showToast('복원 완료!');
-                }catch(e){showToast('파일 오류');}
-            };reader.readAsText(file);input.value='';
-        };input.click();
-    }
-    function confirmReset(){
-        const mc=document.getElementById('modalContent');
-        mc.innerHTML=`
-            <h3>데이터 초기화</h3>
-            <p>모든 약과 복용 기록이 삭제됩니다.</p>
-            <button class="m-btn danger" onclick="doReset()">전체 삭제</button>
-            <button class="m-btn cancel" onclick="closeModal()">취소</button>
-        `;
-        document.getElementById('modal').classList.add('active');
-    }
-    function doReset(){
-        localStorage.removeItem(MEDS_KEY);localStorage.removeItem(RECS_KEY);
-        localStorage.removeItem('isotinon_initialized');localStorage.removeItem('isotinon_migrated_v2');
-        closeModal();renderToday();showToast('초기화 완료');
-    }
-    function closeModal(){document.getElementById('modal').classList.remove('active');}
-    function showToast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2000);}
-
-    // ===== SEEDED MED DATA =====
-    function getMeds(){
-        const d=localStorage.getItem(MEDS_KEY);
-        return d?JSON.parse(d):[{id:'iso',name:'이소티논',dosage:'10mg',color:'#5AC8FA',unit:'알',mgPerUnit:10}];
-    }
-    function normalizeRecMap(entry){
-        if(Array.isArray(entry))return entry.reduce((acc,date)=>{acc[date]=1;return acc;},{});
-        if(entry&&typeof entry==='object')return Object.fromEntries(Object.entries(entry).map(([date,amount])=>[date,Number(amount)||1]).sort(([a],[b])=>a.localeCompare(b)));
-        return {};
-    }
-    function getMedRecMap(medId){
-        const r=getRecs();
-        return normalizeRecMap(r[medId]);
-    }
-    function getMedRecs(medId){return Object.keys(getMedRecMap(medId));}
-    function getMedRecEntries(medId){return Object.entries(getMedRecMap(medId));}
-    function getAllDatesForMed(medId){return getMedRecs(medId);}
-    function getMedAmount(medId,date){return getMedRecMap(medId)[date]||0;}
-    function getMedTotalAmount(medId){return getMedRecEntries(medId).reduce((sum,[,amount])=>sum+amount,0);}
-    function getMedAmountByPrefix(medId,prefix){return getMedRecEntries(medId).reduce((sum,[date,amount])=>sum+(date.startsWith(prefix)?amount:0),0);}
-    function getAggregateUnit(meds){
-        const units=[...new Set(meds.map(m=>m.unit||'\uc54c'))];
-        return units.length===1?units[0]:'\ud68c';
-    }
-    function formatAmount(value,unit='\uc54c'){
-        const amount=Number(value)||0;
-        const text=Number.isInteger(amount)?String(amount):String(amount).replace(/(\.\d*?)0+$/,'$1').replace(/\.$/,'');
-        return `${text}${unit}`;
-    }
-    function getMgPerUnit(med){
-        const stored=Number(med?.mgPerUnit);
-        if(stored>0)return stored;
-        const match=String(med?.dosage||'').match(/(\d+(?:\.\d+)?)\s*mg/i);
-        return match?Number(match[1]):0;
-    }
-    function isIsoMed(med){
-        const text=`${med?.id||''} ${med?.name||''}`.toLowerCase();
-        return med?.id==='iso'||text.includes('이소')||text.includes('iso')||text.includes('isotret');
-    }
-    function formatMedDose(med,amount){
-        const base=formatAmount(amount,med.unit||'\uc54c');
-        const mgPerUnit=getMgPerUnit(med);
-        if(!mgPerUnit)return base;
-        return `${base} (${formatAmount(amount*mgPerUnit,'mg')})`;
-    }
-    function isTakenMed(medId,date){return getMedAmount(medId,date)>0;}
-    function addMedRec(medId,date,amount=1){
-        const r=getRecs();
-        const map=normalizeRecMap(r[medId]);
-        map[date]=Number(amount)||1;
-        r[medId]=map;
-        saveRecs(r);
-    }
-    function syncDoseInputs(source){
-        const unitInput=document.getElementById('doseUnitInput');
-        const mgInput=document.getElementById('doseMgInput');
-        const preview=document.getElementById('dosePreview');
-        if(!unitInput||!preview)return;
-        const mgPerUnit=Number(unitInput.dataset.mgPerUnit)||0;
-        if(source==='mg'&&mgInput&&mgPerUnit){
-            unitInput.value=((Number(mgInput.value)||0)/mgPerUnit)||'';
-        }else if(mgInput&&mgPerUnit){
-            mgInput.value=formatPlainNumber((Number(unitInput.value)||0)*mgPerUnit);
-        }
-        const amount=Number(unitInput.value)||0;
-        const unit=unitInput.dataset.unit||'\uc54c';
-        preview.innerHTML=amount>0?`이번 기록: <strong>${formatAmount(amount,unit)}${mgPerUnit?` / ${formatAmount(amount*mgPerUnit,'mg')}`:''}</strong>`:'복용량을 입력해주세요';
-    }
-    function formatPlainNumber(value){
-        const amount=Number(value)||0;
-        return Number.isInteger(amount)?String(amount):String(Number(amount.toFixed(4))).replace(/(\.\d*?)0+$/,'$1').replace(/\.$/,'');
-    }
-    function setDosePreset(amount){
-        const input=document.getElementById('doseUnitInput');
-        if(!input)return;
-        input.value=amount;
-        syncDoseInputs('unit');
-    }
-    function openDoseModal(medId,date){
-        const med=getMeds().find(m=>m.id===medId);if(!med)return;
-        const unit=med.unit||'\uc54c';
-        const mgPerUnit=getMgPerUnit(med);
-        const mc=document.getElementById('modalContent');
-        mc.innerHTML=`
-            <h3>${med.name} 투여량</h3>
-            <div class="form-group">
-                <label class="form-label">먹은 양 (${unit})</label>
-                <input class="form-input" id="doseUnitInput" type="number" min="0" step="0.01" value="1" data-unit="${unit}" data-mg-per-unit="${mgPerUnit}" oninput="syncDoseInputs('unit')" autocomplete="off">
-            </div>
-            ${mgPerUnit?`
-            <div class="form-group">
-                <label class="form-label">mg로 입력</label>
-                <input class="form-input" id="doseMgInput" type="number" min="0" step="0.1" value="${formatPlainNumber(mgPerUnit)}" oninput="syncDoseInputs('mg')" autocomplete="off">
-            </div>`:''}
-            <div class="dose-presets">
-                <button class="dose-preset" onclick="setDosePreset(0.25)">0.25${unit}</button>
-                <button class="dose-preset" onclick="setDosePreset(0.5)">0.5${unit}</button>
-                <button class="dose-preset" onclick="setDosePreset(1)">1${unit}</button>
-                <button class="dose-preset" onclick="setDosePreset(2)">2${unit}</button>
-            </div>
-            <div class="dose-preview" id="dosePreview"></div>
-            <button class="m-btn primary" onclick="saveDoseFromModal('${medId}','${date}')">기록 저장</button>
-            <button class="m-btn cancel" onclick="closeModal()">취소</button>
-        `;
-        document.getElementById('modal').classList.add('active');
-        syncDoseInputs('unit');
-    }
-    function saveDoseFromModal(medId,date){
-        const input=document.getElementById('doseUnitInput');
-        const amount=Number(input?.value)||0;
-        if(amount<=0){showToast('복용량을 입력해주세요');return;}
-        const med=getMeds().find(m=>m.id===medId);
-        addMedRec(medId,date,amount);
-        closeModal();
-        renderToday();
-        showToast(`${med?.name||'약'} ${formatMedDose(med||{},amount)} 기록!`);
-    }
-    function syncDayDoseInput(index,source){
-        const unitInput=document.getElementById(`dayDoseUnit_${index}`);
-        const mgInput=document.getElementById(`dayDoseMg_${index}`);
-        const preview=document.getElementById(`dayDosePreview_${index}`);
-        if(!unitInput||!preview)return;
-        const mgPerUnit=Number(unitInput.dataset.mgPerUnit)||0;
-        if(source==='mg'&&mgInput&&mgPerUnit){
-            const mgAmount=Number(mgInput.value)||0;
-            unitInput.value=mgAmount>0?formatPlainNumber(mgAmount/mgPerUnit):'';
-        }else if(mgInput&&mgPerUnit){
-            const amount=Number(unitInput.value)||0;
-            mgInput.value=amount>0?formatPlainNumber(amount*mgPerUnit):'';
-        }
-        const amount=Number(unitInput.value)||0;
-        const unit=unitInput.dataset.unit||'\uc54c';
-        preview.innerHTML=amount>0?`저장될 기록: <strong>${formatAmount(amount,unit)}${mgPerUnit?` / ${formatAmount(amount*mgPerUnit,'mg')}`:''}</strong>`:'기록 없음';
-    }
-    function openDayDoseModal(date){
-        const meds=getMeds();
-        const [y,m,d]=date.split('-').map(Number);
-        const mc=document.getElementById('modalContent');
-        mc.innerHTML=`
-            <h3>${y}년 ${m}월 ${d}일 기록 수정</h3>
-            <div class="day-dose-list">
-                ${meds.map((med,index)=>{
-                    const unit=med.unit||'\uc54c';
-                    const mgPerUnit=getMgPerUnit(med);
-                    const amount=getMedAmount(med.id,date);
-                    const amountText=amount>0?formatPlainNumber(amount):'';
-                    const mgText=amount>0&&mgPerUnit?formatPlainNumber(amount*mgPerUnit):'';
-                    return `
-                        <div class="day-dose-card">
-                            <div class="day-dose-head">
-                                <div class="day-dose-icon" style="background:${med.color}30">💊</div>
-                                <div>
-                                    <div class="day-dose-name">${med.name}</div>
-                                    <div class="day-dose-meta">${med.dosage||''}</div>
-                                </div>
-                            </div>
-                            <div class="day-dose-fields ${mgPerUnit?'':'single'}">
-                                <div class="day-dose-field">
-                                    <label>${unit} 입력</label>
-                                    <input id="dayDoseUnit_${index}" type="number" min="0" step="0.01" value="${amountText}" data-unit="${unit}" data-mg-per-unit="${mgPerUnit}" oninput="syncDayDoseInput(${index},'unit')" autocomplete="off">
-                                </div>
-                                ${mgPerUnit?`
-                                <div class="day-dose-field">
-                                    <label>mg 입력</label>
-                                    <input id="dayDoseMg_${index}" type="number" min="0" step="0.1" value="${mgText}" oninput="syncDayDoseInput(${index},'mg')" autocomplete="off">
-                                </div>`:''}
-                            </div>
-                            <div class="day-dose-preview" id="dayDosePreview_${index}"></div>
-                        </div>
-                    `;
-                }).join('')}
-            </div>
-            <button class="m-btn primary" onclick="saveDayDoseModal('${date}')">저장</button>
-            <button class="m-btn danger" onclick="clearDayDoseModal('${date}')">이 날 기록 모두 삭제</button>
-            <button class="m-btn cancel" onclick="closeModal()">취소</button>
-        `;
-        document.getElementById('modal').classList.add('active');
-        meds.forEach((_,index)=>syncDayDoseInput(index,'unit'));
-    }
-    function saveDayDoseModal(date){
-        const meds=getMeds();
-        const r=getRecs();
-        meds.forEach((med,index)=>{
-            const input=document.getElementById(`dayDoseUnit_${index}`);
-            const amount=Number(input?.value)||0;
-            const map=normalizeRecMap(r[med.id]);
-            if(amount>0)map[date]=amount;
-            else delete map[date];
-            r[med.id]=Object.fromEntries(Object.entries(map).sort(([a],[b])=>a.localeCompare(b)));
-        });
-        saveRecs(r);
-        closeModal();
-        renderCalendar();
-        renderToday();
-        renderStats();
-        showToast('기록 수정 완료');
-    }
-    function clearDayDoseModal(date){
-        const meds=getMeds();
-        const r=getRecs();
-        meds.forEach(med=>{
-            const map=normalizeRecMap(r[med.id]);
-            delete map[date];
-            r[med.id]=Object.fromEntries(Object.entries(map).sort(([a],[b])=>a.localeCompare(b)));
-        });
-        saveRecs(r);
-        closeModal();
-        renderCalendar();
-        renderToday();
-        renderStats();
-        showToast('이 날 기록 삭제 완료');
-    }
-    function removeMedRec(medId,date){
-        const r=getRecs();
-        const map=normalizeRecMap(r[medId]);
-        delete map[date];
-        r[medId]=map;
-        saveRecs(r);
-    }
-    function renderWeekStrip(){
-        const strip=document.getElementById('weekStrip');strip.innerHTML='';
-        const now=new Date();const labels=['\uc77c','\uc6d4','\ud654','\uc218','\ubaa9','\uae08','\ud1a0'];
-        const meds=getMeds();
-        for(let i=-3;i<=3;i++){
-            const d=new Date(now);d.setDate(d.getDate()+i);
-            const ds=dateStr(d);
-            const anyTaken=meds.some(m=>isTakenMed(m.id,ds));
-            const div=document.createElement('div');
-            div.className='week-day'+(i===0?' today':'');
-            div.innerHTML=`<span class="wd-label">${labels[d.getDay()]}</span><span class="wd-num">${d.getDate()}</span><span class="wd-dot ${anyTaken?'taken':''}"></span>`;
-            strip.appendChild(div);
-        }
-    }
-    function renderToday(){
-        const now=new Date();
-        const months=['1\uc6d4','2\uc6d4','3\uc6d4','4\uc6d4','5\uc6d4','6\uc6d4','7\uc6d4','8\uc6d4','9\uc6d4','10\uc6d4','11\uc6d4','12\uc6d4'];
-        document.getElementById('todayDateText').textContent=`${months[now.getMonth()]} ${now.getDate()}\uc77c (\uc624\ub298)`;
-        const meds=getMeds();const today=todayStr();
-        const list=document.getElementById('medCardList');list.innerHTML='';
-        const recList=document.getElementById('recordedList');recList.innerHTML='';
-        let anyRecorded=false;
-        meds.forEach(med=>{
-            const taken=isTakenMed(med.id,today);
-            const takenAmount=getMedAmount(med.id,today);
-            const card=document.createElement('div');
-            card.className='med-card';
-            card.style.background=taken?'var(--card-green)':'var(--card-blue)';
-            card.innerHTML=`
-                <div class="med-icon" style="background:${med.color}30">💊</div>
-                <div class="med-info">
-                    <div class="med-name">${med.name}</div>
-                    <div class="med-dose">${med.dosage}</div>
-                </div>
-                <div class="med-actions">
-                    ${taken?`<button class="ma-btn skip" onclick="removeMedRec('${med.id}','${today}');renderToday()">취소</button><button class="ma-btn taken">${formatMedDose(med,takenAmount)}</button>`:`<button class="ma-btn take" onclick="openDoseModal('${med.id}','${today}')">투여함</button>`}
-                </div>
-            `;
-            list.appendChild(card);
-            if(taken){
-                anyRecorded=true;
-                const rec=document.createElement('div');
-                rec.className='recorded-card';
-                rec.innerHTML=`<div class="recorded-item"><span class="ri-check">✅</span><span>${med.name}</span><span class="ri-dose">${formatMedDose(med,takenAmount)}</span></div>`;
-                recList.appendChild(rec);
-            }
-        });
-        document.getElementById('noRecordMsg').style.display=anyRecorded?'none':'block';
-        const alcToday=getDayAlcohol(today);
-        document.getElementById('todayBeer').textContent=alcToday.beer+'\uc794';
-        document.getElementById('todaySoju').textContent=alcToday.soju+'\uc794';
-        const sumList=document.getElementById('medSummaryList');sumList.innerHTML='';
-        meds.forEach(med=>{
-            const totalAmount=getMedTotalAmount(med.id);
-            const div=document.createElement('div');
-            div.className='med-manage';
-            div.onclick=()=>openEditMed(med.id);
-            div.innerHTML=`
-                <div class="mm-icon" style="background:${med.color}30">💊</div>
-                <div class="mm-info">
-                    <div class="mm-name">${med.name}</div>
-                    <div class="mm-dose">${med.dosage}</div>
-                    <div class="mm-count" style="color:var(--cyan)">전체 ${formatAmount(totalAmount,med.unit||'\uc54c')} 복용</div>
-                </div>
-                <span class="mm-arrow">›</span>
-            `;
-            sumList.appendChild(div);
-        });
-        renderWeekStrip();
-    }
-    function openEditMed(medId){
-        const med=getMeds().find(m=>m.id===medId);if(!med)return;
-        const totalAmount=getMedTotalAmount(medId);
-        const mc=document.getElementById('modalContent');
-        mc.innerHTML=`
-            <h3>약 편집</h3>
-            <div class="form-group">
-                <label class="form-label">약 이름</label>
-                <input class="form-input" id="medNameInput" value="${med.name}" autocomplete="off">
-            </div>
-            <div class="form-group">
-                <label class="form-label">복용량</label>
-                <input class="form-input" id="medDoseInput" value="${med.dosage}" autocomplete="off">
-            </div>
-            <div class="form-group">
-                <label class="form-label">복용 단위</label>
-                <select class="form-select" id="medUnitInput">
-                    <option value="\uc54c" ${(med.unit||'\uc54c')==='\uc54c'?'selected':''}>알</option>
-                    <option value="\ud69f\uc218" ${med.unit==='\ud69f\uc218'?'selected':''}>회</option>
-                    <option value="\ud3ec" ${med.unit==='\ud3ec'?'selected':''}>포</option>
-                    <option value="ml" ${med.unit==='ml'?'selected':''}>ml</option>
-                    <option value="\ubc88" ${med.unit==='\ubc88'?'selected':''}>번</option>
-                </select>
-            </div>
-            <div class="form-group">
-                <label class="form-label">색상</label>
-                <div class="color-picker" id="colorPicker"></div>
-            </div>
-            <div style="background:var(--gray6);border-radius:12px;padding:14px 16px;margin-bottom:16px;text-align:center;font-size:15px;color:var(--text3)">
-                전체 복용 기록: <strong style="color:var(--cyan)">${formatAmount(totalAmount,med.unit||'\uc54c')}</strong>
-            </div>
-            <button class="m-btn primary" onclick="saveEditMed('${medId}')">저장</button>
-            <button class="m-btn danger" onclick="deleteMed('${medId}')">약 삭제</button>
-            <button class="m-btn cancel" onclick="closeModal()">취소</button>
-        `;
-        renderColorPicker(med.color);
-        document.getElementById('modal').classList.add('active');
-    }
-    function renderCalendar(){
-        const filter=document.getElementById('calFilter');filter.innerHTML='';
-        const meds=getMeds();
-        const allBtn=document.createElement('button');
-        allBtn.className='cf-btn'+(calMedFilter==='all'?' active':'');
-        allBtn.textContent='전체';
-        allBtn.onclick=()=>{calMedFilter='all';renderCalendar();};
-        filter.appendChild(allBtn);
-        meds.forEach(m=>{
-            const btn=document.createElement('button');
-            btn.className='cf-btn'+(calMedFilter===m.id?' active':'');
-            btn.textContent=m.name;
-            btn.onclick=()=>{calMedFilter=m.id;renderCalendar();};
-            filter.appendChild(btn);
-        });
-        const months=['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월','12월'];
-        document.getElementById('calTitle').textContent=`${calYear}년 ${months[calMonth]}`;
-        const grid=document.getElementById('calDays');grid.innerHTML='';
-        const fd=new Date(calYear,calMonth,1).getDay();
-        const dim=new Date(calYear,calMonth+1,0).getDate();
-        const today=todayStr();
-        function isDayTaken(ds){
-            if(calMedFilter==='all') return meds.some(m=>isTakenMed(m.id,ds));
-            return isTakenMed(calMedFilter,ds);
-        }
-        function getFilteredRecs(){
-            if(calMedFilter==='all') return meds.flatMap(m=>getMedRecs(m.id));
-            return getMedRecs(calMedFilter);
-        }
-        let mc=0;
-        for(let i=0;i<fd;i++){const e=document.createElement('div');e.className='cal-d empty';grid.appendChild(e);}
-        for(let d=1;d<=dim;d++){
-            const e=document.createElement('div');
-            const ds=`${calYear}-${String(calMonth+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
-            e.className='cal-d';e.textContent=d;
-            if(isDayTaken(ds)){e.classList.add('taken');mc++;}
-            if(ds===today)e.classList.add('today');
-            e.addEventListener('click',()=>{
-                openDayDoseModal(ds);
-            });
-            grid.appendChild(e);
-        }
-        const allR=getFilteredRecs();
-        document.getElementById('calMC').textContent=mc;
-        const yr=[...new Set(allR)].filter(r=>r.startsWith(`${calYear}`));
-        document.getElementById('calYC').textContent=yr.length;
-        document.getElementById('calAC').textContent=[...new Set(allR)].length;
-    }
-    function renderStats(){
-        const filter=document.getElementById('statsFilter');filter.innerHTML='';
-        const meds=getMeds();
-        const allBtn=document.createElement('button');
-        allBtn.className='cf-btn'+(statsMedFilter==='all'?' active':'');
-        allBtn.textContent='전체';
-        allBtn.onclick=()=>{statsMedFilter='all';renderStats();};
-        filter.appendChild(allBtn);
-        meds.forEach(m=>{
-            const btn=document.createElement('button');
-            btn.className='cf-btn'+(statsMedFilter===m.id?' active':'');
-            btn.textContent=m.name;
-            btn.onclick=()=>{statsMedFilter=m.id;renderStats();};
-            filter.appendChild(btn);
-        });
-        document.getElementById('statsYear').textContent=statsYear+'년';
-        const records=statsMedFilter==='all'?meds.flatMap(m=>getMedRecEntries(m.id).map(([date,amount])=>({date,amount}))):getMedRecEntries(statsMedFilter).map(([date,amount])=>({date,amount}));
-        const sorted=[...new Set(records.map(r=>r.date))].sort();
-        const mc=Array(12).fill(0);
-        records.forEach(({date,amount})=>{const[y,m]=date.split('-').map(Number);if(y===statsYear)mc[m-1]+=amount;});
-        const total=mc.reduce((a,b)=>a+b,0);
-        const statsUnit=statsMedFilter==='all'?getAggregateUnit(meds):(meds.find(m=>m.id===statsMedFilter)?.unit||'\uc54c');
-        document.getElementById('statsTotal').textContent=formatAmount(total,statsUnit);
-        const max=Math.max(...mc,1);
-        const yAxis=document.getElementById('yAxis');
-        yAxis.innerHTML=`<span>${max}</span><span>${Math.round(max/2)}</span><span>0</span>`;
-        const chart=document.getElementById('barChart');chart.innerHTML='';
-        const activeMed=meds.find(m=>m.id===statsMedFilter);
-        const shouldShowIsoGoal=activeMed&&isIsoMed(activeMed);
-        const isoGoalCard=document.getElementById('isoGoalCard');
-        if(isoGoalCard)isoGoalCard.style.display=shouldShowIsoGoal?'block':'none';
-        const totalMg=shouldShowIsoGoal?getMedTotalAmount(activeMed.id)*getMgPerUnit(activeMed):0;
-        document.getElementById('gcCurrent').textContent=totalMg+'mg';
-        const isoTargetMg=ISO_WEIGHT_KG*ISO_TARGET_MG_PER_KG;
-        ISO_GOAL_RATIOS.forEach((ratio,idx)=>{
-            const target=isoTargetMg*ratio;
-            const vid=`gcVals${idx+1}`,bid=`gcBar${idx+1}`;
-            const p=Math.min(100,totalMg/target*100);
-            document.getElementById(vid).textContent=`${totalMg}mg / ${target}mg · ${p.toFixed(1)}%`;
-            document.getElementById(bid).style.width=p+'%';
-        });
-        const totalList=document.getElementById('medTotalList');
-        if(totalList){
-            totalList.innerHTML=meds.map(m=>{
-                const amount=getMedTotalAmount(m.id);
-                return `<div class="mt-item"><span class="mt-name">${m.name}</span><span class="mt-val">${formatMedDose(m,amount)}</span></div>`;
-            }).join('');
-        }
-        mc.forEach((c,i)=>{
-            const item=document.createElement('div');item.className='bar-item';
-            const bar=document.createElement('div');bar.className='bar-fill';
-            bar.style.height=c>0?(c/max*100)+'%':'0';
-            const lbl=document.createElement('span');lbl.className='bar-lbl';lbl.textContent=(i+1);
-            item.onclick=()=>{
-                document.querySelectorAll('.bar-callout').forEach(el=>el.remove());
-                if(c>0){
-                    const callout=document.createElement('div');
-                    callout.className='bar-callout';
-                    callout.textContent=`${i+1}월 ${formatAmount(c,statsUnit)}`;
-                    callout.style.bottom=`calc(${c/max*100}% + 8px)`;
-                    item.appendChild(callout);
-                    setTimeout(()=>callout.remove(),2000);
-                }
-            };
-            item.appendChild(bar);item.appendChild(lbl);chart.appendChild(item);
-        });
-        const allAlc=getAlcohol();
-        let yBeer=0,ySoju=0,yDays=0;
-        const monthBeer=Array(12).fill(0);
-        const monthSoju=Array(12).fill(0);
-        Object.keys(allAlc).forEach(date=>{
-            const [y,mo]=date.split('-').map(Number);
-            if(y===statsYear){
-                const b=allAlc[date].beer||0,s=allAlc[date].soju||0;
-                yBeer+=b;ySoju+=s;
-                monthBeer[mo-1]+=b;monthSoju[mo-1]+=s;
-                if(b+s>0)yDays++;
-            }
-        });
-        document.getElementById('alcStatYear').textContent=statsYear+'년';
-        document.getElementById('alcStatBeer').textContent=yBeer+'잔';
-        document.getElementById('alcStatSoju').textContent=ySoju+'잔';
-        document.getElementById('alcStatDays').textContent=yDays+'일';
-        document.getElementById('alcTotalCount').textContent=(yBeer+ySoju)+'잔';
-        const monthTotal=monthBeer.map((b,i)=>b+monthSoju[i]);
-        const alcMax=Math.max(...monthTotal,1);
-        document.getElementById('alcYAxis').innerHTML=`<span>${alcMax}</span><span>${Math.round(alcMax/2)}</span><span>0</span>`;
-        const alcChart=document.getElementById('alcBarChart');alcChart.innerHTML='';
-        monthTotal.forEach((tot,i)=>{
-            const item=document.createElement('div');item.className='bar-item';
-            if(tot>0){
-                const stack=document.createElement('div');
-                stack.className='bar-stack-wrap';
-                stack.style.height=(tot/alcMax*100)+'%';
-                if(monthSoju[i]>0){
-                    const sj=document.createElement('div');
-                    sj.className='bar-soju';
-                    sj.style.height=(monthSoju[i]/tot*100)+'%';
-                    stack.appendChild(sj);
-                }
-                if(monthBeer[i]>0){
-                    const br=document.createElement('div');
-                    br.className='bar-beer';
-                    br.style.height=(monthBeer[i]/tot*100)+'%';
-                    stack.appendChild(br);
-                }
-                item.appendChild(stack);
-            }
-            const lbl=document.createElement('span');lbl.className='bar-lbl';lbl.textContent=(i+1);
-            item.appendChild(lbl);
-            alcChart.appendChild(item);
-        });
-        const yc={};
-        records.forEach(({date,amount})=>{const y=date.split('-')[0];yc[y]=(yc[y]||0)+amount;});
-        const yl=document.getElementById('yearList');yl.innerHTML='';
-        Object.keys(yc).sort().reverse().forEach(y=>{
-            const item=document.createElement('div');item.className='yl-item';
-            item.innerHTML=`<span>${y}년</span><span class="yl-val">${formatAmount(yc[y],statsUnit)}</span>`;
-            yl.appendChild(item);
-        });
-        const unique=[...new Set(sorted)].sort();
-        if(unique.length>=2){
-            let tot=0,mn=Infinity,mx=0;
-            for(let i=1;i<unique.length;i++){
-                const gap=Math.round((new Date(unique[i])-new Date(unique[i-1]))/86400000);
-                tot+=gap;if(gap<mn)mn=gap;if(gap>mx)mx=gap;
-            }
-            document.getElementById('avgInterval').textContent=(tot/(unique.length-1)).toFixed(1)+'일';
-            document.getElementById('intervalSub').textContent=`최소 ${mn}일 간격, 최대 ${mx}일 간격`;
-        } else {
-            document.getElementById('avgInterval').textContent='-';
-            document.getElementById('intervalSub').textContent='';
-        }
-    }
-
-    // ===== INIT =====
-    migrateOldData();
-    initCalendar();initStats();renderToday();renderCalendar();
-    </script>
+// ===== INIT =====
+document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=svg(e.dataset.i));
+migrateOldData();
+(()=>{const n=new Date();calYear=n.getFullYear();calMonth=n.getMonth();statsYear=n.getFullYear();})();
+renderToday();
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+</script>
 </body>
 </html>
