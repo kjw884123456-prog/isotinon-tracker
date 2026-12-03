@@ -142,8 +142,8 @@
         .cd{height:50px;display:flex;flex-direction:column;align-items:center;padding-top:3px;gap:3px;cursor:pointer}
         .cd .num{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;transition:transform .12s}
         .cd.today .num{box-shadow:inset 0 0 0 2px var(--accent);color:var(--accent);font-weight:800}
-        .cd.fill .num{background:var(--c);color:#fff;font-weight:700}
-        .cd.fill.today .num{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--accent);color:#fff}
+        .cd.taken .num{background:var(--c);color:#fff;font-weight:700}
+        .cd.taken.today .num{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--accent);color:#fff}
         .cd .dots{display:flex;gap:2px;height:5px}
         .cd .dots i{width:5px;height:5px;border-radius:50%}
         .cd.empty{cursor:default}
@@ -190,8 +190,8 @@
         .g-rh b em{font-style:normal;color:var(--green-t);margin-left:4px}
         .g-rh span{color:var(--t3);text-align:right}
         .track{height:10px;border-radius:999px;background:var(--card2);overflow:hidden}
-        .fill{height:100%;width:0;border-radius:999px;background:var(--accent);transition:width .8s cubic-bezier(.2,.8,.2,1)}
-        .fill.ok{background:var(--green)}
+        .track .fill{height:100%;width:0;border-radius:999px;background:var(--accent);transition:width .8s cubic-bezier(.2,.8,.2,1)}
+        .track .fill.ok{background:var(--green)}
         .yrow{display:grid;grid-template-columns:52px 1fr auto;align-items:center;gap:12px;padding:14px 16px;position:relative;cursor:pointer}
         .yrow+.yrow::before{content:'';position:absolute;top:0;left:16px;right:0;height:1px;background:var(--line)}
         .yrow:active{background:var(--card2)}
@@ -761,7 +761,7 @@ function renderCalendar(){
     for(let d=1;d<=dim;d++){
         const ds=`${calYear}-${pad2(calMonth+1)}-${pad2(d)}`;
         let cls='cd',style='',dots='';
-        if(fm){if(isTakenMed(fm.id,ds)){cls+=' fill';style=`--c:${fm.color}`;mc++;}}
+        if(fm){if(isTakenMed(fm.id,ds)){cls+=' taken';style=`--c:${fm.color}`;mc++;}}
         else{const tk=meds.filter(m=>isTakenMed(m.id,ds));if(tk.length){mc++;dots=tk.slice(0,4).map(m=>`<i style="background:${m.color}"></i>`).join('');}}
         if(ds===today)cls+=' today';
         html+=`<div class="${cls}" style="${style}" onclick="openDayDoseModal('${ds}')"><span class="num">${d}</span><span class="dots">${dots}</span></div>`;
